@@ -1,0 +1,254 @@
+{
+  "kind": "sample",
+  "source": "模拟丙",
+  "captured": "2026-01-01T00:00:00Z",
+  "basis": "CNY_tax_included_round_trip_per_person_economy",
+  "offers": [
+    {
+      "id": "A1",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX201",
+          "origin": "PEK",
+          "destination": "IST",
+          "depart": "2027-05-01T08:00:00+08:00",
+          "arrive": "2027-05-01T13:00:00+03:00"
+        },
+        {
+          "flight": "XX202",
+          "origin": "IST",
+          "destination": "CDG",
+          "depart": "2027-05-01T15:10:00+03:00",
+          "arrive": "2027-05-01T18:00:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-07T15:30:00+02:00",
+          "arrive": "2027-05-08T08:30:00+08:00"
+        }
+      ],
+      "seats": 4,
+      "checked_bag": false,
+      "fare_cny": 2250,
+      "fee_cny": 300,
+      "bag_kg": 0,
+      "refund": "不可退",
+      "change": "收费",
+      "fare_basis": [
+        "YL",
+        "YL",
+        "YL"
+      ],
+      "rules_id": "LIGHT",
+      "expires": "2026-01-01T01:00:00Z"
+    },
+    {
+      "id": "B1",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX101",
+          "origin": "PEK",
+          "destination": "CDG",
+          "depart": "2027-05-01T09:00:00+08:00",
+          "arrive": "2027-05-01T15:30:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-07T15:30:00+02:00",
+          "arrive": "2027-05-08T08:30:00+08:00"
+        }
+      ],
+      "seats": 2,
+      "checked_bag": true,
+      "fare_cny": 2800,
+      "fee_cny": 30,
+      "bag_kg": 23,
+      "refund": "收费",
+      "change": "收费",
+      "fare_basis": [
+        "YF",
+        "YF"
+      ],
+      "rules_id": "FLEX",
+      "expires": "2026-01-01T01:00:00Z"
+    },
+    {
+      "id": "A0",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX201",
+          "origin": "PEK",
+          "destination": "IST",
+          "depart": "2027-04-30T08:00:00+08:00",
+          "arrive": "2027-04-30T13:00:00+03:00"
+        },
+        {
+          "flight": "XX202",
+          "origin": "IST",
+          "destination": "CDG",
+          "depart": "2027-04-30T15:10:00+03:00",
+          "arrive": "2027-04-30T18:00:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-06T15:30:00+02:00",
+          "arrive": "2027-05-07T08:30:00+08:00"
+        }
+      ],
+      "seats": 4,
+      "checked_bag": false,
+      "fare_cny": 2200,
+      "fee_cny": 300,
+      "bag_kg": 0,
+      "refund": "不可退",
+      "change": "收费",
+      "fare_basis": [
+        "YL",
+        "YL",
+        "YL"
+      ],
+      "rules_id": "LIGHT",
+      "expires": "2026-01-01T01:00:00Z"
+    },
+    {
+      "id": "B0",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX101",
+          "origin": "PEK",
+          "destination": "CDG",
+          "depart": "2027-04-30T09:00:00+08:00",
+          "arrive": "2027-04-30T15:30:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-06T15:30:00+02:00",
+          "arrive": "2027-05-07T08:30:00+08:00"
+        }
+      ],
+      "seats": 2,
+      "checked_bag": true,
+      "fare_cny": 2750,
+      "fee_cny": 30,
+      "bag_kg": 23,
+      "refund": "收费",
+      "change": "收费",
+      "fare_basis": [
+        "YF",
+        "YF"
+      ],
+      "rules_id": "FLEX",
+      "expires": "2026-01-01T01:00:00Z"
+    },
+    {
+      "id": "A2",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX201",
+          "origin": "PEK",
+          "destination": "IST",
+          "depart": "2027-05-02T08:00:00+08:00",
+          "arrive": "2027-05-02T13:00:00+03:00"
+        },
+        {
+          "flight": "XX202",
+          "origin": "IST",
+          "destination": "CDG",
+          "depart": "2027-05-02T15:10:00+03:00",
+          "arrive": "2027-05-02T18:00:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-08T15:30:00+02:00",
+          "arrive": "2027-05-09T08:30:00+08:00"
+        }
+      ],
+      "seats": 4,
+      "checked_bag": false,
+      "fare_cny": 2300,
+      "fee_cny": 300,
+      "bag_kg": 0,
+      "refund": "不可退",
+      "change": "收费",
+      "fare_basis": [
+        "YL",
+        "YL",
+        "YL"
+      ],
+      "rules_id": "LIGHT",
+      "expires": "2026-01-01T01:00:00Z"
+    },
+    {
+      "id": "B2",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX101",
+          "origin": "PEK",
+          "destination": "CDG",
+          "depart": "2027-05-02T09:00:00+08:00",
+          "arrive": "2027-05-02T15:30:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-08T15:30:00+02:00",
+          "arrive": "2027-05-09T08:30:00+08:00"
+        }
+      ],
+      "seats": 2,
+      "checked_bag": true,
+      "fare_cny": 2850,
+      "fee_cny": 30,
+      "bag_kg": 23,
+      "refund": "收费",
+      "change": "收费",
+      "fare_basis": [
+        "YF",
+        "YF"
+      ],
+      "rules_id": "FLEX",
+      "expires": "2026-01-01T01:00:00Z"
+    }
+  ]
+}

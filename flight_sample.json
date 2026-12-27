@@ -1,0 +1,130 @@
+{
+  "kind": "sample",
+  "source": "DEMO",
+  "captured": "2026-01-01T00:00:00Z",
+  "basis": "CNY_tax_included_round_trip_per_person_economy",
+  "offers": [
+    {
+      "id": "A",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX201",
+          "origin": "PEK",
+          "destination": "IST",
+          "depart": "2027-05-01T08:00+08:00",
+          "arrive": "2027-05-01T13:00+03:00"
+        },
+        {
+          "flight": "XX202",
+          "origin": "IST",
+          "destination": "CDG",
+          "depart": "2027-05-01T15:10+03:00",
+          "arrive": "2027-05-01T18:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-07T15:30+02:00",
+          "arrive": "2027-05-08T08:30+08:00"
+        }
+      ],
+      "seats": 4,
+      "checked_bag": false,
+      "fare_cny": 2350
+    },
+    {
+      "id": "B",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX101",
+          "origin": "PEK",
+          "destination": "CDG",
+          "depart": "2027-05-01T09:00+08:00",
+          "arrive": "2027-05-01T15:30+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-07T15:30+02:00",
+          "arrive": "2027-05-08T08:30+08:00"
+        }
+      ],
+      "seats": 2,
+      "checked_bag": true,
+      "fare_cny": 2900
+    },
+    {
+      "id": "C",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX101",
+          "origin": "PEK",
+          "destination": "CDG",
+          "depart": "2027-05-01T09:00+08:00",
+          "arrive": "2027-05-01T15:30+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-07T15:30+02:00",
+          "arrive": "2027-05-08T08:30+08:00"
+        }
+      ],
+      "seats": 5,
+      "checked_bag": true,
+      "fare_cny": 3400
+    },
+    {
+      "id": "D",
+      "origin": "北京",
+      "arrival_city": "巴黎",
+      "return_city": "里昂",
+      "outbound": [
+        {
+          "flight": "XX201",
+          "origin": "PEK",
+          "destination": "IST",
+          "depart": "2027-05-01T08:00+08:00",
+          "arrive": "2027-05-01T13:00+03:00"
+        },
+        {
+          "flight": "XX202",
+          "origin": "IST",
+          "destination": "CDG",
+          "depart": "2027-05-01T15:10+03:00",
+          "arrive": "2027-05-01T18:00+02:00"
+        }
+      ],
+      "inbound": [
+        {
+          "flight": "XX300",
+          "origin": "LYS",
+          "destination": "PEK",
+          "depart": "2027-05-07T15:30+02:00",
+          "arrive": "2027-05-08T08:30+08:00"
+        }
+      ],
+      "seats": 1,
+      "checked_bag": true,
+      "fare_cny": 1800
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Byte-exact evidence fixtures checked by SHA-256
+rag_lab/seed/*.txt -text
+rag_lab/schengen/snapshots/*.txt -text

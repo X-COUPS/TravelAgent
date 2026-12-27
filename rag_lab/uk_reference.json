@@ -1,0 +1,262 @@
+[
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "passport_valid",
+    "title": "Passport / travel document valid",
+    "text": "Applicant holds a valid passport or travel document.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "retrieved_on": "2026-11-14"
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "visit_purpose_allowed",
+    "title": "Visit purpose is an allowed activity",
+    "text": "Stated purpose matches permitted Standard Visitor activities and is consistent with materials.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "retrieved_on": "2026-11-14"
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "intention_to_leave",
+    "title": "Intention to leave the UK after the visit",
+    "text": "Credible basis that the applicant will leave at the end of the stay.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "retrieved_on": "2026-11-14"
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "funds_for_stay",
+    "title": "Funds to cover stay and onward travel",
+    "text": "Can meet the cost of the visit and return/onward travel for self (and dependants if any). Not Student fixed-funds formulas.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "retrieved_on": "2026-11-14"
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "home_ties",
+    "title": "Circumstances in country of residence",
+    "text": "Work / study / self-employment or other ties consistent with the account.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "retrieved_on": "2026-11-14"
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "sponsor_if_any",
+    "title": "Sponsor support (if applicable)",
+    "text": "If sponsored: support offered, relationship, sponsor means, and UK status where relevant.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "retrieved_on": "2026-11-14"
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "translation_if_needed",
+    "title": "Full translation of non-English/Welsh documents",
+    "text": "Complete translation plus translator name, signature, date, and contact details.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "retrieved_on": "2026-11-14"
+  },
+  {
+    "country": "GB",
+    "route": "student",
+    "key": "passport_valid",
+    "title": "Passport / travel document valid",
+    "text": "Applicant holds a valid passport or travel document.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/student-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "student",
+    "key": "cas_confirmation",
+    "title": "Confirmation of Acceptance for Studies (CAS)",
+    "text": "Valid CAS from a licensed Student sponsor covering the course.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/student-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "student",
+    "key": "funds_maintenance",
+    "title": "Maintenance / course funds",
+    "text": "Evidence of funds for course fees and living costs per Student route rules (CAS-linked periods). Not Visitor 'funds for stay'.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/student-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "student",
+    "key": "english_language",
+    "title": "English language requirement",
+    "text": "Meets English language requirement for the Student route.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/student-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "student",
+    "key": "course_offer",
+    "title": "Course / academic offer consistency",
+    "text": "Course details consistent with CAS and stated study plan.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/student-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "student",
+    "key": "tuberculosis_test_if_required",
+    "title": "TB test (if applicable)",
+    "text": "TB certificate when required by nationality / residence.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/student-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "skilled_worker",
+    "key": "passport_valid",
+    "title": "Passport / travel document valid",
+    "text": "Applicant holds a valid passport or travel document.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/skilled-worker-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "skilled_worker",
+    "key": "certificate_of_sponsorship",
+    "title": "Certificate of Sponsorship (CoS)",
+    "text": "Valid CoS from a licensed Skilled Worker sponsor.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/skilled-worker-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "skilled_worker",
+    "key": "job_skill_level",
+    "title": "Eligible job / skill level",
+    "text": "Role meets Skilled Worker skill-level eligibility.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/skilled-worker-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "skilled_worker",
+    "key": "salary_threshold",
+    "title": "Salary threshold",
+    "text": "Pay meets applicable Skilled Worker salary threshold.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/skilled-worker-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "skilled_worker",
+    "key": "english_language",
+    "title": "English language requirement",
+    "text": "Meets English language requirement for Skilled Worker.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/skilled-worker-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "skilled_worker",
+    "key": "tuberculosis_test_if_required",
+    "title": "TB test (if applicable)",
+    "text": "TB certificate when required by nationality / residence.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/skilled-worker-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "graduate",
+    "key": "passport_valid",
+    "title": "Passport / travel document valid",
+    "text": "Applicant holds a valid passport or travel document.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/graduate-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "graduate",
+    "key": "uk_study_completed",
+    "title": "Eligible UK study completed",
+    "text": "Completed an eligible course with a Student / Tier 4 sponsor consistent with Graduate route eligibility.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/graduate-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "graduate",
+    "key": "qualification_confirmed",
+    "title": "Qualification / award confirmed",
+    "text": "Sponsor / institution confirmation that the qualification was successfully completed.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/graduate-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "graduate",
+    "key": "current_permission_basis",
+    "title": "Current permission / switching basis",
+    "text": "Applicant is in the UK with permission that allows switching to Graduate (or meets entry criteria if applying from overseas).",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/graduate-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "graduate",
+    "key": "tuberculosis_test_if_required",
+    "title": "TB test (if applicable)",
+    "text": "TB certificate when required by nationality / residence.",
+    "origin": "rules/seed.py",
+    "url": "https://www.gov.uk/graduate-visa",
+    "retrieved_on": "2026-11-15"
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "visitor_funds_0",
+    "origin": "ai_capabilities/customer_reply.py",
+    "retrieved_on": null,
+    "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+    "title": "GOV.UK visitor supporting documents",
+    "text": "Recent financial evidence should show that funds are accessible and where they came from."
+  },
+  {
+    "country": "GB",
+    "route": "standard_visitor",
+    "key": "visitor_funds_1",
+    "origin": "ai_capabilities/customer_reply.py",
+    "retrieved_on": null,
+    "url": "https://www.gov.uk/government/publications/visit-guidance/visit-caseworker-guidance-accessible--2",
+    "title": "GOV.UK visit caseworker guidance, section 8.1",
+    "text": "There is no fixed minimum. Assess the reasonable costs of the visit, available funds, and ongoing financial commitments. Recent substantial deposits may need evidence of their origin."
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "fr_china",
+    "file": "fr_china.txt",
+    "destination": "France",
+    "scope": "mainland_china",
+    "language": "zh",
+    "source_url": "https://france-visas.gouv.fr/zh/chine",
+    "snapshot_date": "2026-12-01",
+    "source_method": "C_search_content",
+    "original_file": "1_03_fr_china_C_search_content.txt",
+    "source_archive": "20261201T130655681695Z.zip",
+    "policy_applicability_checked": false
+  },
+  {
+    "id": "fr_short",
+    "file": "fr_short.txt",
+    "destination": "France",
+    "scope": "general",
+    "language": "en",
+    "source_url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+    "snapshot_date": "2026-12-01",
+    "source_method": "B_fetch",
+    "original_file": "1_02_fr_short_B_fetch.txt",
+    "source_archive": "20261201T130655681695Z.zip",
+    "policy_applicability_checked": false
+  },
+  {
+    "id": "eu_apply",
+    "file": "eu_apply.txt",
+    "destination": "Schengen",
+    "scope": "general",
+    "language": "en",
+    "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+    "snapshot_date": "2026-12-01",
+    "source_method": "A_requests",
+    "original_file": "1_01_eu_apply_A_requests.txt",
+    "source_archive": "20261201T130655681695Z.zip",
+    "policy_applicability_checked": false
+  },
+  {
+    "id": "eu_policy",
+    "file": "eu_policy.txt",
+    "destination": "Schengen",
+    "scope": "general",
+    "language": "en",
+    "source_url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en",
+    "snapshot_date": "2026-12-01",
+    "source_method": "A_requests",
+    "original_file": "1_07_eu_policy_A_requests.txt",
+    "source_archive": "20261201T130655681695Z.zip",
+    "policy_applicability_checked": false
+  }
+]
