@@ -22,6 +22,15 @@ class CountryIndex(unittest.TestCase):
                 if row["doc_id"]==code:
                     self.assertEqual(row["text"],text.decode()[row["start"]:row["end"]])
 
+    def test_verified_windows(self):
+        from travel_agent.schengen_rag import evidence_window
+        for row in self.meta["chunks"]:
+            result=evidence_window(row,self.meta["documents"])
+            self.assertIn(row["text"],result["text"])
+            self.assertEqual(row["doc_id"],result["doc_id"])
+            self.assertTrue(0<=row["start"]-result["start"]<=200)
+            self.assertTrue(0<=result["end"]-row["end"]<=420)
+
     def test_scope(self):
         self.assertEqual(len(COUNTRIES),29)
         self.assertTrue(np.allclose(np.linalg.norm(self.vec,axis=1),1,atol=.001))

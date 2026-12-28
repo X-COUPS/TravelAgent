@@ -1,0 +1,340 @@
+{
+  "summary": {
+    "n": 32,
+    "calls": 47,
+    "tokens": 23984,
+    "p50_ms": 1386.95,
+    "p95_ms": 3095.97,
+    "per_group": 16,
+    "correct_kept": 14,
+    "wrong_kept": 0,
+    "pending": 0
+  },
+  "details": [
+    {
+      "id": "R01",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 2581.97,
+      "calls": 2,
+      "tokens": 899
+    },
+    {
+      "id": "R01",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 968.45,
+      "calls": 1,
+      "tokens": 441
+    },
+    {
+      "id": "R02",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 3447.67,
+      "calls": 3,
+      "tokens": 1786
+    },
+    {
+      "id": "R02",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 1228.42,
+      "calls": 1,
+      "tokens": 580
+    },
+    {
+      "id": "R03",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 1689.6,
+      "calls": 2,
+      "tokens": 959
+    },
+    {
+      "id": "R03",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 1446.36,
+      "calls": 1,
+      "tokens": 434
+    },
+    {
+      "id": "R04",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 2413.82,
+      "calls": 2,
+      "tokens": 1274
+    },
+    {
+      "id": "R04",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 1431.81,
+      "calls": 1,
+      "tokens": 602
+    },
+    {
+      "id": "R05",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 1808.49,
+      "calls": 2,
+      "tokens": 753
+    },
+    {
+      "id": "R05",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 933.39,
+      "calls": 1,
+      "tokens": 359
+    },
+    {
+      "id": "R06",
+      "positive": true,
+      "kept": false,
+      "status": "received",
+      "context": "incomplete_sentence",
+      "ms": 682.89,
+      "calls": 1,
+      "tokens": 627
+    },
+    {
+      "id": "R06",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 622.85,
+      "calls": 1,
+      "tokens": 644
+    },
+    {
+      "id": "R07",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 1559.31,
+      "calls": 2,
+      "tokens": 777
+    },
+    {
+      "id": "R07",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 1018.3,
+      "calls": 1,
+      "tokens": 383
+    },
+    {
+      "id": "R08",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 1611.04,
+      "calls": 2,
+      "tokens": 1089
+    },
+    {
+      "id": "R08",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 610.69,
+      "calls": 1,
+      "tokens": 510
+    },
+    {
+      "id": "R09",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 3095.97,
+      "calls": 2,
+      "tokens": 1178
+    },
+    {
+      "id": "R09",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 917.79,
+      "calls": 1,
+      "tokens": 436
+    },
+    {
+      "id": "R10",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 2014.75,
+      "calls": 2,
+      "tokens": 1069
+    },
+    {
+      "id": "R10",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 700.39,
+      "calls": 1,
+      "tokens": 528
+    },
+    {
+      "id": "R11",
+      "positive": true,
+      "kept": false,
+      "status": "received",
+      "context": "incomplete_sentence",
+      "ms": 1330.73,
+      "calls": 1,
+      "tokens": 459
+    },
+    {
+      "id": "R11",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 703.76,
+      "calls": 1,
+      "tokens": 450
+    },
+    {
+      "id": "R12",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 2279.81,
+      "calls": 2,
+      "tokens": 1457
+    },
+    {
+      "id": "R12",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 1386.95,
+      "calls": 1,
+      "tokens": 601
+    },
+    {
+      "id": "R13",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 2361.79,
+      "calls": 2,
+      "tokens": 812
+    },
+    {
+      "id": "R13",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 1145.46,
+      "calls": 1,
+      "tokens": 391
+    },
+    {
+      "id": "R14",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 2122.35,
+      "calls": 2,
+      "tokens": 1070
+    },
+    {
+      "id": "R14",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 1011.25,
+      "calls": 1,
+      "tokens": 528
+    },
+    {
+      "id": "R15",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 2013.17,
+      "calls": 2,
+      "tokens": 758
+    },
+    {
+      "id": "R15",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 975.86,
+      "calls": 1,
+      "tokens": 385
+    },
+    {
+      "id": "R16",
+      "positive": true,
+      "kept": true,
+      "status": "received",
+      "context": "confirmed",
+      "ms": 1902.03,
+      "calls": 2,
+      "tokens": 1173
+    },
+    {
+      "id": "R16",
+      "positive": false,
+      "kept": false,
+      "status": "received",
+      "context": null,
+      "ms": 990.75,
+      "calls": 1,
+      "tokens": 572
+    }
+  ],
+  "index": "c2561b902b1a332b1ddbfbca4f42e672136be689b0f79d2681e079f486e4976f",
+  "window": {
+    "left": 200,
+    "right": 420
+  }
+}

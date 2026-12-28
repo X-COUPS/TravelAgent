@@ -95,6 +95,18 @@ RULES = (
     Clause("fr.wizard","FR-region","流程",
            "问卷答完后，屏幕会出现一张申请签证所须提供的证明文件明细清单。所要求的文件取决于申请人的个人情况及其所需签证类型。",
            "完成问卷后可查看与个人情况和签证类型对应的证明文件清单。"),
+    Clause("fr.account","FR-region","流程",
+           "签证申请人要在法国签证申请中心的网站上注册一个“个人账户”。",
+           "按签证中心指引注册个人账户。"),
+    Clause("fr.appointment","FR-region","流程",
+           "当签证申请人确认完成这项操作后，便可进入预约计划表：他可从网站上提供的日期和时间中任意选择。 一旦他的选择得到确认，他将会在其电子邮箱中收到一封确认电子邮件。",
+           "选择预约时段后，查看确认邮件。"),
+    Clause("fr.notice","FR-region","流程",
+           "签证申请人必须在预约当天打印出他的预约通知函并随身携带。",
+           "核对预约通知函的打印和携带要求。"),
+    Clause("fr.submission","FR-region","流程",
+           "接待签证申请人和收取签证申请材料则由在华的法国签证申请中心 （ TLScontact ） 全权负责。",
+           "核对受理中心后，按中心指引递交申请材料。"),
     Clause("cn.bank","CN-annex","资金",
            "Proof of solvency of the applicant: bank statements from the last 3 months, no deposits account:",
            "中国统一附件的偿付能力条目提到最近 3 个月的银行对账单。",
@@ -141,7 +153,7 @@ def select(code, docs, question, profile):
     if re.search("最新|目前|现在|实时|当前|预约|费用|多少钱|签证费|多久|出签|免签|有效期|商务|工作签|探亲|留学|长期|香港|澳门|台湾|海外|境外",question):
         return []
     broad = re.search("材料|清单",focus)
-    requested = {name for name,pattern in (("护照","护照要求|护照规格"),("保险","保险"),("照片","照片"),("资金","流水|财力|资金|对账单"),("交通","交通|机票|航班"),("住宿","住宿|酒店"))
+    requested = {name for name,pattern in (("流程","办理流程"),("护照","护照要求|护照规格"),("保险","保险"),("照片","照片"),("资金","流水|财力|资金|对账单"),("交通","交通|机票|航班"),("住宿","住宿|酒店"))
                  if re.search(pattern,focus)}
     found = []
     for sid,doc in docs.items():

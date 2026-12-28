@@ -1,5 +1,6 @@
 import Serp, { Shortlist } from "./Serp";
 import Calendar from "./Calendar";
+import PersonalChecklist from "./PersonalChecklist";
 import React, { useState as state, useEffect as effect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import Markdown from "react-markdown";
@@ -244,40 +245,55 @@ function Answer({ text }: { text: string }) {
     </div>
   );
 }
-function Visa({ msg, c, patch, send, busy }: any) {
-  const lines: string[] = (msg?.answer || "").split("\n");
-  const refs = lines.filter((l) => l.includes("https://"));
-  const historic = refs.filter((x) => x.includes("历史快照"));
-  const items = lines.filter(
-    (l) =>
-      l.startsWith("- ") &&
-      !refs.includes(l) &&
-      !/(流程|问卷|入口|查找|请核对)/.test(l),
-  );
+function Visa({ c, countries, patch, send, busy }: any) {
+  const page=c.visaPage || {};
+  const at=(key:string) => c.messages[page[key]];
+  const latest=at("latest");
+  const list=at("list")?.visaReport;
+  const process=at("process")?.visaReport;
+  const official=at("official");
+  const isProcess=latest && c.profile.topics?.includes("办理流程") && c.profile.topics.length===1;
+  const items:any[]=list?.materials || [];
+  const reports=[...new Set([latest?.visaReport,list,process,at("timing")?.visaReport,official?.visaReport].filter(Boolean))];
   const [section, S] = state("材料清单");
+  const [choice, choose] = state("");
+  const mostRecent=c.messages.at(-1);
+  const feedback=mostRecent && mostRecent!==at("list") && mostRecent!==at("timing") && !(isProcess && mostRecent===latest && process?.procedures.length) && c.messages.length > (c.invalidated || 0)
+    ? mostRecent.visaAnswer || mostRecent.answer : null;
+  const country=countries[c.profile.destination];
+  effect(()=>{
+    if (mostRecent?.visaReport && mostRecent===at("timing")) S("费用与时间");
+    else if (mostRecent===latest && isProcess) S("办理流程");
+    else if (mostRecent?.visaReport || !latest) S("材料清单");
+    document.querySelector(".scroll")?.scrollTo(0,0);
+  },[mostRecent?.q,c.messages.length]);
+  const sourceLabel=(src:any) => src.navigation_only ? src.label+" · 官网入口，本轮未读取" : src.label+" · "+(src.live ? "当次网页 " : "历史快照 ")+(src.date || "日期未知")+(src.document_date ? " · 文档日期 "+src.document_date : "");
+  const entry=(item:any,report:any) => (
+    <details className="visaRefs">
+      <summary>{item.status==="locator" ? "原文线索" : item.status==="historical" ? "历史条款" : "当次来源支持"} · 查看依据</summary>
+      {item.refs.map((id:string) => {
+        const src=report.sources[id];
+        return <a key={id} target="_blank" rel="noreferrer" href={src.url}>[{id}] {sourceLabel(src)} ↗</a>;
+      })}
+    </details>
+  );
   return (
     <>
-      <h1>签证咨询</h1>
-      {historic.length > 0 && (
-        <details className="note">
-          <summary>
-            本轮引用 {historic.length} 份历史资料 · 查看日期及适用范围
-          </summary>
-          {historic.map((x, i) => (
-            <p key={i}>{x.split("https://")[0]}</p>
-          ))}
-        </details>
-      )}
-      {msg?.answer?.includes("尚未完成个人材料核对") && (
-        <div className="note">
-          以下仅供查找原文。勾选只记录准备进度，个人适用性仍待确认。
-        </div>
-      )}
-      <p className="muted">
-        中国大陆递交 · 本地历史资料，未实时核实。文献日期不代表当前有效期。
-      </p>
+      <h1>{country ? country+" · 签证咨询" : "签证咨询"}</h1>
+      {country && <p className="muted">{[c.profile.purpose,c.profile.days && c.profile.days+"天",c.profile.occupation,c.profile.funding].filter(Boolean).join(" · ")}</p>}
+      {feedback && <section aria-live="polite" className="visaFeedback">
+        <strong>本轮回复</strong>
+        <Answer text={feedback}/>
+      </section>}
+      {!country && <p className="muted">当前仅支持部分申根目的地。在下方选择国家，或直接输入你的签证问题。</p>}
+      {list?.guidance?.map((line:string)=><p key={line} className="visaAdvice">{line}</p>)}
+      {reports.some(r=>Object.values(r.sources).some((src:any)=>!src.live && !src.navigation_only)) &&
+        <p className="note">历史资料仅供查找和准备，不代表现行政策或个人必交清单。勾选只记录准备进度。</p>}
+      {[...new Set<string>(reports.flatMap(r=>r.warnings))].map(w=><p key={w} className="note">{w}</p>)}
+      {section!=="材料清单" && section!=="个人 PDF" && items.length>0 &&
+        <button className="outline" onClick={()=>S("材料清单")}>材料准备进度 {c.checks.length} / {items.length}</button>}
       <div className="row wrap">
-        {["材料清单", "办理流程", "费用与时间", "官方来源"].map((x) => (
+        {["材料清单", "个人 PDF", "办理流程", "费用与时间", "官方来源"].map((x) => (
           <button
             className={section === x ? "primary" : "outline"}
             key={x}
@@ -288,9 +304,20 @@ function Visa({ msg, c, patch, send, busy }: any) {
         ))}
       </div>
       <section>
-        <h3>{section}</h3>
+        <h3>{section==="个人 PDF"?"个人材料清单":section}</h3>
+        {section === "个人 PDF" && <PersonalChecklist
+          key={JSON.stringify([c.id,c.profile,c.nationality])}
+          {...{c,country,busy,patch}} gaps={list?.gaps || []} />}
         {section === "材料清单" && (
           <>
+            {at("retained") && <p className="note">上次查询未取得新清单。下方保留此前的参考和勾选记录，请勿作为最新要求。</p>}
+            {c.personal && <button className="outline" onClick={()=>S("个人 PDF")}>个人清单进度 {c.personal.done.length} / {Object.keys(c.personal.items).length} · 查看</button>}
+            {!!list?.gaps?.length && <div className="note">
+              <strong>历史参考尚未单列</strong>
+              <p>{list.gaps.join("、")}</p>
+              这些类别不代表一定要交，也不计入下方参考进度。
+              {!c.personal && <p><button className="outline" onClick={()=>S("个人 PDF")}>导入个人清单 PDF</button></p>}
+            </div>}
             {items.length > 0 ? (
               <>
                 <p>
@@ -298,7 +325,8 @@ function Visa({ msg, c, patch, send, busy }: any) {
                   / {items.length}
                 </p>
                 {items.map((x, i) => (
-                  <label className="task" key={i}>
+                  <div className="visaItem" key={x.key}>
+                  <label className="task">
                     <input
                       type="checkbox"
                       disabled={busy}
@@ -311,49 +339,62 @@ function Visa({ msg, c, patch, send, busy }: any) {
                         })
                       }
                     />
-                    {x.slice(2)}
+                    <span>{x.name}</span>
                   </label>
+                  {entry(x,list)}
+                  </div>
                 ))}
               </>
             ) : (
-              <p>尚无可勾选条目，请先补充申请条件并查询材料。</p>
+              country ? <div>
+                {c.visaCatalogued===false ? <p>暂无{country}签证正文。可导入官方清单，在本地逐项核对。</p>
+                  : list ? <p>本轮没有可列出的材料，请查阅官方来源或导入个人清单。</p>
+                  : c.clarify ? <p>可在下方对话框补充申请条件。</p> : <p>点击查询，按当前资料生成材料参考。</p>}
+                {!c.personal && <button className="outline" onClick={()=>S("个人 PDF")}>导入个人清单 PDF</button>}
+              </div> :
+              <select aria-label="签证目的地" value={choice} disabled={busy} onChange={e=>choose(e.target.value)}>
+                <option value="">请选择目的地</option>
+                {Object.keys(countries).map(code=><option key={code} value={code}>{countries[code]}</option>)}
+              </select>
             )}
             <button
               className="outline"
-              disabled={busy}
-              onClick={() =>
-                send(c.profile.destination ? "旅游签证申请材料" : examples[0])
-              }
+              disabled={busy || c.visaCatalogued===false || (!country && !choice)}
+              onClick={() => send(country ? "查询签证申请材料" : countries[choice]+"签证申请材料")}
             >
               查询材料 <ArrowRight />
             </button>
           </>
         )}
-        {section === "官方来源" &&
-          (refs.length
-            ? refs.map((l, i) => (
-                <details key={i}>
-                  <summary>{l.split("https://")[0] || "查看引用"}</summary>
-                  <a
-                    target="_blank"
-                    rel="noreferrer"
-                    href={"https://" + l.split("https://")[1]}
-                  >
-                    {l.split("https://")[1]}
-                  </a>
-                </details>
-              ))
-            : "本轮暂无官方引用。")}
-        {section === "办理流程" &&
-          (lines.filter((l) => /问卷|办理步骤|签证助手/.test(l)).join("\n") ||
-            "本轮暂无可核实的办理流程。")}
-        {section === "费用与时间" &&
-          "本地资料无法确认当前费用及办理时间，请向官方受理机构核对。"}
+        {section === "官方来源" && (
+          reports.some(r=>Object.keys(r.sources).length) ?
+            Array.from(new globalThis.Map<string,any>(reports.flatMap(r=>Object.values(r.sources).map((src:any)=>[src.url+src.date,src] as const))).values())
+              .map(src=><details key={src.url+src.date}>
+                <summary>{sourceLabel(src)}</summary>
+                <a target="_blank" rel="noreferrer" href={src.url}>{src.url}</a>
+              </details>) : "本轮暂无官方引用。")}
+        {section === "办理流程" && (
+          process?.procedures.length ? <ol>{process.procedures.map((x:any)=><li className="visaItem" key={x.key}>{x.name}{entry(x,process)}</li>)}</ol> :
+            <><p>本轮暂无可核实的办理流程。</p>
+            {country && c.visaCatalogued && !isProcess && <button className="outline" disabled={busy} onClick={()=>send("签证办理流程是什么？")}>查询办理流程</button>}</>)}
+        {section === "费用与时间" && c.visaOnline && country && c.profile.purpose==="旅游" && (c.profile.days || 0)<=90 &&
+          <p><button className="outline" disabled={busy} onClick={()=>{
+            if (confirm("将访问欧盟官网，法国在中国大陆递交时还会访问法国在华指引。不发送个人资料，不调用付费模型。继续吗？"))
+              send("联网核对签证费用和办理时间",false,false,true)
+          }}>联网核对费用与时间</button></p>}
+        {section==="费用与时间" && official && official!==at("timing") &&
+          <div className="note"><strong>上次官网核对记录 · 本轮未更新</strong><Answer text={official.answer}/></div>}
+        {section === "费用与时间" && (
+          at("timing") ? <Answer text={at("timing").visaAnswer || at("timing").answer}/> :
+            "暂无费用或办理时间查询结果，请向官方受理机构核对。")}
+        {(process?.wizard || list?.wizard) && <p><a target="_blank" rel="noreferrer"
+          href={process?.wizard || list?.wizard}>打开 France-Visas 签证助手核对个人清单 ↗</a></p>}
       </section>
-      <section>
-        <h3>咨询原文与待核实事项</h3>
-        <Answer text={msg?.answer || c.clarify || "请在下方输入签证问题。"} />
-      </section>
+      {latest && section!=="费用与时间" && <details className="visaOriginal">
+        <summary>咨询原文与待核实事项</summary>
+        <Answer text={latest.visaAnswer || latest.answer}/>
+      </details>}
+      {!latest && !feedback && country && c.visaCatalogued && c.clarify && <Answer text={c.clarify}/>}
     </>
   );
 }
@@ -632,6 +673,16 @@ function Timeline({ c, send, busy }: any) {
 
 const labels: any = {
   turn: "开始处理",
+  "model.interpret": "理解需求",
+  "model.semantic": "复核申请条件",
+  "model.scope": "核对预算条件",
+  task_plan: "拆解旅行任务",
+  task_visa: "核对签证条件",
+  task_flight: "整理航班草稿",
+  task_route: "安排每日路线",
+  task_hotel: "检查住宿服务",
+  task_budget: "核算预算",
+  task_check: "汇总与核对",
   consultation: "分析咨询条件",
   retrieval: "检索本地资料",
   itinerary: "编排行程",
@@ -640,6 +691,8 @@ const labels: any = {
   flight_compare: "比较航班",
   plan: "计算预算",
   validation: "校验依据",
+  "refresh.eu_schengen": "读取欧盟官网",
+  "refresh.france_china": "读取法国在华指引",
 };
 function App() {
   const [list, L] = state<any[]>([]),
@@ -701,12 +754,13 @@ function App() {
         open(
           rows.find((r) => r.id === sessionStorage.activeChat)?.id ||
             rows[0]?.id,
-          0,
+          sessionStorage.visaChat && rows.some(r=>r.id===sessionStorage.activeChat && r.id===sessionStorage.visaChat) ? 2 : 0,
         ),
       )
       .catch(alert);
   }, []);
   effect(() => {
+    if (c) sessionStorage.visaChat = page===2 ? c.id : "";
     document.querySelector(".scroll")?.scrollTo(0, 0);
   }, [page, c?.id]);
   effect(() => {
@@ -742,9 +796,9 @@ function App() {
     S(false);
     if (window.innerWidth < 1100) V(false);
   }
-  async function send(text: string, retry = false, assist = understand && !!c?.assist) {
+  async function send(text: string, retry = false, assist = understand && !!c?.assist, online = false) {
     if (!text.trim() || busy || !c) return;
-    last.current = { text, retry };
+    last.current = online ? null : { text, retry };
     B(true);
     H([]);
     Err("");
@@ -757,7 +811,7 @@ function App() {
       const res = await fetch("/api/chats/" + c.id + "/turn", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Travel": "1" },
-        body: JSON.stringify({ text, version: c.version, retry, assist }),
+        body: JSON.stringify({ text, version: c.version, retry, assist, online }),
         signal: ac.signal,
       });
       if (!res.ok) throw Error((await res.json()).error);
@@ -778,7 +832,7 @@ function App() {
             D(d.done);
             done = true;
             last.current = null;
-    setUnderstand(false);
+            if (text.trim() === "/reset") setUnderstand(false);
           }
         }
       }
@@ -822,22 +876,27 @@ function App() {
     />
   );
   const composer = (
-    <div className="composer">
-      {page === 1 && (
+    <div className={page===2 ? "composer visaComposer" : "composer"}>
+      {(page === 1 || (page === 2 && c?.assist)) && (
         <div className="row wrap">
-          {c?.canResume && !chat.at(-1)?.lookup && (
+          {page === 1 && c?.canResume && !chat.at(-1)?.lookup && (
             <button disabled={busy} onClick={() => send("继续查机票")}>
               继续查机票
             </button>
           )}
-          {visa && chat.at(-1)?.kind !== "consultation" && (
+          {page === 1 && visa && chat.at(-1)?.kind !== "consultation" && (
             <button disabled={busy} onClick={() => send("继续签证")}>
               继续签证
             </button>
           )}
-          {c?.route && (
+          {page === 1 && c?.route && (
             <button disabled={busy} onClick={() => send("继续行程")}>
               继续行程
+            </button>
+          )}
+          {page === 1 && c && (
+            <button disabled={busy} onClick={() => send("/bundle")}>
+              汇总当前旅行方案
             </button>
           )}
           {c?.assist && (
@@ -857,6 +916,7 @@ function App() {
       )}
       <textarea
         aria-label="旅行需求"
+        disabled={busy && !ctrl.current}
         value={q}
         maxLength={1500}
         placeholder={
@@ -874,7 +934,7 @@ function App() {
       />
       <div className="bar">
         <span className="muted">
-          <Globe2 /> 默认本地处理 · 联网需确认
+          <Globe2 /> {understand && c?.assist ? "DeepSeek 理解已开启 · 可能计费" : "默认本地处理 · 联网需确认"}
         </span>
         <button
           aria-label={busy ? "停止生成" : "发送"}
@@ -1154,7 +1214,7 @@ function App() {
                 <div ref={bottom} />
               </>
             ) : page === 2 ? (
-              <Visa {...{ c, patch, busy, send }} msg={visa} />
+              <Visa key={c.id} {...{ c, countries, patch, busy, send }} />
             ) : page === 3 ? (
               <>
                 {shortlist}

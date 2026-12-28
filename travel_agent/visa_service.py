@@ -4,20 +4,36 @@ from copy import copy
 from . import turn_rules as rules
 from .schengen_agent import Consultation, build_agent, local, refresh
 from .travel_context import TravelContext
-from .applicant import MAINLAND, QUESTIONS, bind_place_answers, bind_short_answers
+from .dialogue_state import COMMANDS, scenario_turn
+from .applicant import MAINLAND, QUESTIONS, exact_choices, bind_place_answers, bind_short_answers
 from .schengen_rag import COUNTRIES
 from .visa_trace import record, turn
 
 CURRENT = re.compile("最新|现在|当前|目前|实时|今天")
-TOPIC = re.compile("材料|清单|流水|财力|资金|保险|住宿|照片|签证费|费用|多少钱|预约|免签|护照有效期|机票|出签|办理时间")
+TOPIC = re.compile("流程|材料|清单|流水|财力|资金|保险|住宿|照片|签证费|费用|多少钱|预约|免签|护照有效期|机票|出签|办理时间")
 
 
 KEEP={"还是按照之前的计划吧","还是按原计划吧","按原计划"}
 REVERT={"/revert","撤销修改","撤销上次修改","撤销刚才的修改","恢复上次资料"}
 
 
+OUTSIDE = ("日本","韩国","英国","美国","加拿大","澳大利亚","新西兰","新加坡","泰国","越南","马来西亚","印度尼西亚","菲律宾","土耳其","爱尔兰","阿联酋","印度","俄罗斯")
+
+
+def outside_visa(text):
+    if text.startswith("/") or not any(word in text for word in ("签证","免签","递签","办签")):
+        return None
+    clean=text
+    for country in OUTSIDE:
+        if country in clean and not re.search("不去|不是去|不想去",clean):
+            if re.search(r"(?:去|前往|目的地是|到)"+country+r"(?!转机|中转|过境)|"+country+r"(?:旅游|旅行|短期)?(?:签证|免签)",clean):
+                return country
+    return None
+
+
 class VisaService:
     def __init__(self, *, search=local, fetch=None, ask=None, quotes=None):
+        self.report=None
         self.interpreter=None
         self.quotes=quotes
         self.search,self.fetch,self.ask=search,fetch,ask
@@ -28,6 +44,7 @@ class VisaService:
         self.trip=TravelContext()
         self.fresh=False
 
+        self.scenario=None
         self.recent=[]
         self.rollback=None
         self.asked=[]
@@ -36,10 +53,13 @@ class VisaService:
 
     def understand(self,text):
         from .dialogue import interpret
-        if (text in REVERT or text in KEEP or not self.interpreter or text.startswith("/") or self.pending_date
+        if (rules.NEGATED_CHANGE.search(text) or outside_visa(text) or text in COMMANDS or text in REVERT or text in KEEP or not self.interpreter or text.startswith("/") or self.pending_date
                 or ((self.pending_update or self.intake.pending) and text in
                     ("确认","是","对","否","取消","不改了","拒绝","不确认","取消修改","不是"))
                 or re.fullmatch(rules.COUNTRY+r"旅游签证(?:需要哪些材料|材料清单)[？?]?",text)):
+            return False
+        if not (self.pending_update or self.intake.pending or self.scenario) and exact_choices(
+                self.intake.profile,self.asked,text):
             return False
         return interpret(self,text,self.interpreter)
 
@@ -50,6 +70,7 @@ class VisaService:
         delta=[k for old,new in ((profile,trial.intake.profile),(trip,trial.trip))
                for k,v in new.model_dump(mode="json").items() if old[k]!=v]
         if delta:
+            trial.scenario=None
             self.rollback=dict(profile=profile,trip=trip,asked=self.asked,fresh=self.fresh)
             self.recent=(self.recent+[delta])[-3:]
 
@@ -65,11 +86,22 @@ class VisaService:
         trip=TravelContext.model_validate(old["trip"])
         self.intake.profile,self.trip=profile,trip
         self.asked,self.fresh=old["asked"],old["fresh"]
-        self.rollback=None
+        self.rollback=self.scenario=None
         self.recent=self.recent[:-1]
         return "已撤销上次资料修改。"+trip.summary()+"\n"+profile.summary()
 
     def reply(self,text,*,decision=False):
+        self.report=None
+        unsupported=outside_visa(text.strip())
+        if unsupported:
+            return f"当前签证咨询只覆盖部分申根目的地，暂不支持{unsupported}签证。请向该国驻申请地使领馆核对。已保留原行程。"
+        if text.strip()=="/bundle":
+            from .dialogue import Decision
+            decision=Decision(intent="visa",tasks=["visa","flight","route","budget"])
+        if text.strip() in COMMANDS:
+            return scenario_turn(self,COMMANDS[text.strip()])
+        if self.scenario and text.strip() in KEEP | {"取消","放弃"}:
+            return scenario_turn(self,"discard")
         if text.strip() in REVERT:
             return self._revert()
         if text.strip() in KEEP:
@@ -89,8 +121,17 @@ class VisaService:
             from .trip_plan import draft
             return draft(self.trip,pending=bool(self.pending_date or self.pending_update or self.intake.pending))
         from . import dialogue
-        if decision is False:
+        if rules.NEGATED_CHANGE.search(text):
+            text=rules.accepted_clauses(text)
+            self.pending_update=self.intake.pending=None
+            if not text or text.startswith("/") or text in ("确认","是","对"):
+                return "已保留当前行程。"+self.trip.summary()
+            decision=False
+        elif decision is False:
             decision=self.understand(text.strip())
+        if decision and decision.tasks:
+            from .orchestration import run
+            return run(self,text.strip(),decision).answer
         if decision and decision.intent in ("flight","route","view"):
             if decision.intent=="route":
                 return self.routes.reply("/route "+text.strip(),self.trip,self.ask)
@@ -113,8 +154,13 @@ class VisaService:
             elif decision:
                 response=dialogue.apply(trial,decision,reply_text)
             elif decision is None:
-                self.pending_update=self.intake.pending=None
-                return "模型理解暂不可用，本轮未修改。请重试或使用离线模式。"
+                recovered=dialogue.opening_fallback(self,reply_text)
+                if recovered:
+                    record(extraction="local_fallback")
+                    response="本轮使用本地识别。"+dialogue.apply(trial,recovered,reply_text)
+                else:
+                    self.pending_update=self.intake.pending=None
+                    return "模型理解暂不可用，本轮未修改。请重试或使用离线模式。"
             else:
                 response=trial._offline(reply_text)
         except (ValueError,TypeError):
@@ -134,17 +180,22 @@ class VisaService:
         if asked or not decision or (decision.intent in ("visa","update") and
                                      trial.intake.profile!=self.intake.profile):
             self.asked=asked
+        self.report=trial.report
         self.trip,self.fresh=trial.trip,trial.fresh
         self.intake.profile=trial.intake.profile
         self.intake.pending=trial.intake.pending
         self.pending_update=trial.pending_update
         self.pending_date=trial.pending_date
+        self.scenario=None if self.pending_update or self.intake.pending or self.pending_date or text.strip()=="/reset" else trial.scenario
         return response
 
     def _offline(self,reply_text):
         if not (self.pending_date or self.pending_update or self.intake.pending or reply_text.startswith("/")):
             reply_text = bind_place_answers(self.intake.profile, self.asked, reply_text)
+            choices=exact_choices(self.intake.profile,self.asked,reply_text)
             reply_text = bind_short_answers(self.intake.profile, self.asked, reply_text)
+            if choices and (self.trip.travelers or 0)>1 and "独自出行" in reply_text:
+                return "已记录多人出行，请核对同行人数与是否独行。\n"+self.intake.profile.clarify()
         return self._plan(reply_text)
 
     def _plan(self,text):
@@ -300,11 +351,14 @@ class VisaService:
         if self.fresh:
             message.content+="（最新）"
         if mode not in self.graphs:
-            self.graphs[mode]=build_agent(search=self.search,
+            self.graphs[mode]=build_agent(search=self.search,prefer_checklist=True,
                 fetch=self.fetch if mode in ("refresh","live") else None,
                 ask=self.ask if mode in ("live","clauses","snapshot") else None,clauses=mode=="clauses",snapshot=mode=="snapshot")
         result=self.graphs[mode].invoke(state)
+        self.report=result["messages"][-1].additional_kwargs.get("visa_report")
         if current and not self.fetch:
+            if self.report is not None:
+                self.report["warnings"].append("本轮未联网，不能确认最新政策、费用或办理时间。")
             result["messages"][-1].content="本轮未联网，无法核实最新信息。可用 --online 开启官网查询。\n"+result["messages"][-1].content
         return result
 

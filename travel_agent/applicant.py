@@ -19,7 +19,15 @@ QUESTIONS = {
 }
 MAINLAND = "中国大陆|大陆|中国境内|中国|北京|上海|广州|深圳|杭州|成都|重庆|武汉|南京|西安|沈阳|长沙|济南|昆明|福州|天津|青岛"
 OTHER = "香港|澳门|台湾|海外|国外|境外|日本|美国|英国|新加坡|加拿大|澳大利亚|" + "|".join(COUNTRIES.values())
-FOCI = ("护照要求","护照规格","办理时间","申请材料", "财力证明", "签证费", "是否免签", "银行流水", "资金", "保险", "住宿", "照片", "预约", "费用", "护照有效期", "机票", "递交材料")
+FOCI = ("办理流程","护照要求","护照规格","办理时间","申请材料", "财力证明", "签证费", "是否免签", "银行流水", "资金", "保险", "住宿", "照片", "预约", "费用", "护照有效期", "机票", "递交材料")
+
+
+def focused_topics(topics,text):
+    """An explicit single-topic question must not invalidate a broad checklist."""
+    detail=[t for t in topics if t not in ("申请材料","递交材料")]
+    if detail and re.search("只问|只想|仅问|只看",text) and not re.search("全部|整套|完整",text):
+        return detail
+    return list(topics)
 
 
 def last(text, options, default):
@@ -50,11 +58,13 @@ class ApplicantProfile(BaseModel):
     def missing(self):
         required = {"destination"}
         for topic in self.topics:
-            if topic in ("预约","办理时间"):
+            if topic=="办理流程":
+                required.update(("application","purpose"))
+            elif topic in ("预约","办理时间"):
                 required.add("application")
             elif topic in ("费用", "签证费"):
                 required.update(("application", "age", "purpose"))
-            elif topic in ("照片", "护照有效期"):
+            elif topic in ("照片","护照有效期","保险","住宿","机票","护照规格","护照要求"):
                 required.update(("purpose", "application"))
             elif topic == "是否免签":
                 required.update(("passport", "purpose", "days"))
@@ -133,9 +143,11 @@ class ApplicantProfile(BaseModel):
         if re.search("需要签证吗|要签证吗|免签吗",text):
             text += "是否免签"
         topic_text = re.sub("承担费用|支付费用|费用由|旅行费用|旅游费用", "", text)
+        if "流程" in topic_text:
+            topic_text+=" 办理流程"
         topics = tuple(term for term in FOCI if term in topic_text)
         if topics:
-            self.topics = topics
+            self.topics = tuple(focused_topics(topics,topic_text))
 
         if self.destination!="NO" or self.occupation!="无业" or self.age!="成年":
             self.marital = None
@@ -194,20 +206,47 @@ def bind_place_answers(profile, asked, text):
         parts[i]=("常住在" if field=="residence" else "递交在")+parts[i]
     return "，".join(parts)
 
+SHORT_CHOICES = {
+    "age":{v:v for v in ("成年","成年人","未成年","未成年人")},
+    "passport":{v:v for v in ("中国普通护照","中国大陆普通护照")},
+    "occupation":{v:v for v in ("在职","退休","在读","学生","在读学生","研究生","在读研究生","自由职业","无业")},
+    "funding":{"父母":"父母出资","本人":"自费","自己":"自费","其他人":"他人资助"},
+    "alone":{"是":"独自出行","否":"结伴出行","不是":"结伴出行"},
+}
+
+
+def exact_choices(profile, asked, text):
+    """Only skip model interpretation when every prompt has an exact menu answer."""
+    parts=[p.strip() for p in re.split(r"[，,、；;\n]+",text.strip().rstrip("。"))]
+    if not asked or len(asked)!=len(parts):
+        return False
+    missing=set(profile.missing())
+    for field,value in zip(asked,parts):
+        if field not in missing:
+            return False
+        if field in ("residence","application") and re.fullmatch(MAINLAND,value):
+            continue
+        if field=="days" and re.fullmatch(r"(\d{1,2}|"+rules.CN+r")天",value):
+            try:
+                if 1<=rules.number(value[:-1])<=90:
+                    continue
+            except ValueError:
+                return False
+        if value not in SHORT_CHOICES.get(field,{}):
+            return False
+    return True
+
+
 def bind_short_answers(profile, asked, text):
     """Use the last prompt only for exact, ordered replies to still-open fields."""
     parts = [part.strip() for part in re.split(r"[，,、；;\n]+",text.strip().rstrip("。"))]
     if not asked or len(asked)!=len(parts) or any(not x for x in parts):
         return text
-    mapping = {
-        "funding":{"父母":"父母出资","本人":"自费","自己":"自费","其他人":"他人资助"},
-        "alone":{"是":"独自出行","否":"结伴出行","不是":"结伴出行"}
-    }
     answers=[]
     for field,part in zip(asked,parts):
         if field not in profile.missing():
             return text
-        replacement=mapping.get(field,{}).get(part)
+        replacement=SHORT_CHOICES.get(field,{}).get(part)
         if replacement is None:
             probe=ApplicantProfile()
             probe.update_turn(part)

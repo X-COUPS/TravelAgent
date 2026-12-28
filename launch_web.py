@@ -1,4 +1,5 @@
 """Windows loopback launcher. Use --no-browser for automated smoke checks."""
+import os
 import sys
 import threading
 import time
@@ -38,6 +39,7 @@ def running():
 
 
 if __name__ == "__main__":
+    os.environ.setdefault("TRAVEL_WEB_VISA_ONLINE","1")
     if running():
         print("TravelAgent is already running at http://127.0.0.1:8765/")
         if "--no-browser" not in sys.argv:

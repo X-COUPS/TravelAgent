@@ -81,7 +81,7 @@ def next_step(profile):
     return "下一步：请按递交地和个人身份核对最新官方清单，再决定要准备哪些材料。"
 
 
-def guide(historical, question, profile, *, has_details=False):
+def guide(historical, question, profile, *, has_details=False, report=None, covered=()):
     """Show only literal lookup topics with their own source and locator."""
     focus = "、".join((profile or {}).get("topics",())) or question
     selected = [name for name,pattern in (("医疗保险","保险"),("住宿证明","住宿|酒店"),
@@ -93,6 +93,10 @@ def guide(historical, question, profile, *, has_details=False):
             if selected and name not in selected and not re.search("材料|清单",focus):
                 continue
             match = re.search(CATEGORIES[name],doc["text"],re.I)
+            topic={"医疗保险":"保险","住宿证明":"住宿","交通预订":"交通","签证照片":"照片",
+                   "财力证明":"资金"}.get(name,name)
+            if report is not None and (sid,topic) not in covered:
+                report.add(name,[sid],locator=True)
             rows.append((group(name),f"- {name} [{sid}] · 搜索“{match.group()}”"))
     if not rows:
         if has_details:
@@ -105,6 +109,8 @@ def guide(historical, question, profile, *, has_details=False):
 def navigation(question, docs, code):
     if not docs:
         return "本轮没有找到可用资料，请直接向递交地领事机构核对。"
+    if "办理流程" in question:
+        return "目前没有可核实的完整办理流程。请在官方来源中核对申请入口、预约、递交与领取方式。"
     if re.search("预约",question):
         return "尚未确认当前预约入口或余位，请在对应领事机构官网核对预约渠道。"
     if re.search("费用|多少钱|签证费",question):

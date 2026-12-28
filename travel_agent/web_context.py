@@ -23,6 +23,18 @@ def budget_view(body):
         return dict(result, note="人数不符或多人票价口径未核实，暂停计算。")
     if any(trip.get(k) and trip[k] != fare[f] for k,f in (("departure","start"),("return_date","end"))):
         return dict(result, note="行程与报价日期不同，请核对后重新试算。")
+    from .flight_plan import CITY
+    from .itinerary import CITIES
+    from .flight_intake import PLACES
+    if trip.get("origin") and fare["origin"] not in PLACES.get(trip["origin"],[trip["origin"]]):
+        return dict(result,note="行程与报价出发地不同，暂停试算。")
+    if trip.get("destinations"):
+        cities={city for country in trip["destinations"] for city in CITIES.get(country,())}
+        if CITY.get(fare["destination"]) not in cities:
+            return dict(result,note="无法匹配行程目的地与所选航线，暂停试算。")
+    span=(date.fromisoformat(fare["end"])-date.fromisoformat(fare["start"])).days+1
+    if trip.get("stay_days") and trip["stay_days"]!=span:
+        return dict(result,note=f"往返含首尾共 {span} 天，与停留天数不符，暂停试算。")
     remaining = total - fare["price"]
     cap = trip.get("flight_budget_cny")
     note = f"单人试算 · {fare['origin']} ⇄ {fare['destination']} · 总预算 ¥{total} 减去历史报价 ¥{fare['price']}，"
@@ -39,9 +51,6 @@ def budget_view(body):
             parts[i]+=1
         parts = [f"{x//100}.{x%100:02d}" for x in parts]
         result["allocations"] = dict(zip(CATEGORIES,map(str,parts)))
-    span=(date.fromisoformat(fare["end"])-date.fromisoformat(fare["start"])).days+1
-    if trip.get("stay_days") and trip["stay_days"]!=span:
-        note+=f" 往返出发日期含首尾共 {span} 天，与填写的停留天数不同，请核对。"
     if cap and Decimal(str(cap)) < fare["price"]:
         note += "机票超出单独设置的机票上限。"
     return dict(result, note=note, remaining=str(remaining), paris=paris(body,remaining))

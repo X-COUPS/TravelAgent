@@ -50,7 +50,7 @@ def diagnostics(internal):
 def expand_quote(raw,evidence,*,min_length=30):
     """Only extend unique exact spans outwards. Full context review remains mandatory."""
     import json
-    from .repair import complete_quote
+    from .repair import context_span
     try:
         rows=json.loads(raw)
     except (TypeError,ValueError):
@@ -65,16 +65,10 @@ def expand_quote(raw,evidence,*,min_length=30):
         if not isinstance(sid,str) or not isinstance(quote,str) or len(quote)<min_length:
             continue
         text=evidence.get(sid,"")
-        if len(text)<=300 or text.count(quote)!=1 or complete_quote(text,quote):
-            continue
-        start=text.index(quote)
-        end=start+len(quote)
-        boundaries=[m.end() for m in re.finditer(r"[.!?。！？](?=\s|$)",text)]
-        left=max([0]+[n for n in boundaries if n<=start])
-        right=min([len(text)]+[n for n in boundaries if n>=end])
-        extended=text[left:right].strip()
-        if len(extended)<=1200 and quote in extended and complete_quote(text,extended):
-            row["quote"]=extended
+        if len(text)>300 and text.count(quote)==1:
+            span=context_span(text,quote,min_length)
+            if span:
+                row["quote"]=text[slice(*span)]
     return json.dumps(rows,ensure_ascii=False)
 
 

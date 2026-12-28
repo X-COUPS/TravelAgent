@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 os.environ.update(
-    HF_HUB_OFFLINE="1", TRAVEL_FLIGHTS="off", TRAVEL_WEB_EXTRACT="0",
+    HF_HUB_OFFLINE="1", TRAVEL_FLIGHTS="off", TRAVEL_WEB_EXTRACT="0", TRAVEL_WEB_VISA_ONLINE="0",
     TRAVEL_MARKET_DIR="", TRAVEL_QUOTE_FILE="",
 )
 os.environ.setdefault("TRAVEL_WEB_DB", str(ROOT / "travel_demo.sqlite3"))

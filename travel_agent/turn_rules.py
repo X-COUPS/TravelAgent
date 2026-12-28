@@ -9,6 +9,7 @@ COUNTRY="(?:"+"|".join(COUNTRIES.values())+")"
 MAYBE=r"可能|也许|考虑|打算改|不确定|或许|要不要|想改|如果|假如|假设|要是|若"
 CONDITION=r"如果|假如|假设|要是|若|的话|才把|就把"
 CHANGE=rf"(?:改(?:成|为|去|到)|换(?:成|去|到)|决定去|确定去|改目的地为?)\s*(?:去)?{COUNTRY}"
+NEGATED_CHANGE=re.compile(rf"(?:别再?|不要|不用|不想|不必|不打算|不再|不能|禁止|(?<!不得)不)(?:把目的地)?\s*{CHANGE}")
 ADD=r"再加|增加(?:目的地|一站)|新增|加上|还要去|再去"
 APPROX=rf"半个?月|(?:大约|大概|约)\s*(?:{CN}|\d+)\s*(?:天|周)|(?:{CN}|\d+)\s*(?:天|周)(?:左右|上下|多)"
 PARTIAL=r"(?<![\d./年-])(\d{1,2})(?:月|\.)(\d{1,2})(?:日|号)?(?=\s*(?:从|出发|启程|返程|回国|返回))"
@@ -36,8 +37,19 @@ def number(token):
     return value+(digit or 0)
 
 
+def accepted_clauses(text):
+    """Discard the whole rejected alternative, including its dates and cost."""
+    if not NEGATED_CHANGE.search(text):
+        return text
+    if re.search(CONDITION,text):
+        return ""
+    parts=re.split(r"[，,。；;！？!?\n]",text)
+    return "，".join(p.strip() for p in parts if p.strip() and not NEGATED_CHANGE.search(p))
+
+
 def clean(text):
     text=re.sub(rf"(?:在|经由|经|途经)?(?:{COUNTRY}|英国|日本|美国|加拿大|澳大利亚|土耳其)(?:机场)?(?:转机|中转|过境)", "", text)
+    text=accepted_clauses(text)
     text=re.sub(rf"(?:不去|不考虑|不想去|不要去|不是去|取消去?){COUNTRY}", "",text)
     text=re.sub(r"今年\s*(\d{1,2})(?=[，,。\s]|$)",r"\1岁",text)
     def convert(m):

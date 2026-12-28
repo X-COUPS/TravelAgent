@@ -159,3 +159,74 @@ class DialogueTests(unittest.TestCase):
         self.send("两人同行共用预算",("travelers",2,"两人"))
         self.assertEqual(self.s.trip.travelers,2)
         self.assertFalse(self.s.intake.profile.alone)
+
+    def test_scenario_web_roundtrip(self):
+        import webapp
+        self.send("去法国十天",("destination","法国","法国"),("days",10,"十天"))
+        state=webapp.snapshot(self.s,"")
+        def send(q,raw=None):
+            nonlocal state
+            with patch("webapp.extract_only",return_value=raw):
+                state,msg=webapp.execute(state,q,lambda *_:None,assist=raw is not None)
+            return msg["answer"]
+        send("如果改去意大利呢？",decision(("destination","意大利","意大利"),intent="compare"))
+        send("备选改成八天",decision(("days",8,"八天"),intent="scenario"))
+        self.assertEqual(state["scenario"]["destination"],"IT")
+        self.assertEqual(state["scenario"]["days"],8)
+        self.assertEqual(state["trip"]["stay_days"],10)
+        self.assertIn("意大利",send("/scenario"))
+        send("/adopt")
+        self.assertEqual(state["profile"]["destination"],"FR")
+        send("确认")
+        self.assertEqual(state["profile"]["destination"],"IT")
+        self.assertEqual(state["trip"]["stay_days"],8)
+        send("/revert")
+        self.assertEqual(state["trip"]["stay_days"],10)
+        self.assertEqual(state["profile"]["destination"],"FR")
+
+    def test_scenario_scope(self):
+        self.send("十天",("days",10,"十天"))
+        self.send("如果七天呢",("days",7,"七天"),intent="compare")
+        self.send("备选八天",("days",8,"八天"))
+        self.assertEqual(self.s.trip.stay_days,10)
+        self.assertIsNone(self.s.pending_update)
+        self.s.reply("/discard")
+        self.s.reply("/adopt")
+        self.assertIsNone(self.s.pending_update)
+        self.assertIsNone(self.s.scenario)
+
+    def test_scenario_reset(self):
+        self.send("如果七天呢",("days",7,"七天"),intent="compare")
+        self.s.reply("/reset")
+        self.assertIsNone(self.s.scenario)
+        self.assertIsNone(self.s.rollback)
+
+    def test_scenario_rejects_private_fields(self):
+        self.send("如果在职呢",("occupation","在职","在职"),intent="compare")
+        self.assertIsNone(self.s.scenario)
+        self.assertIsNone(self.s.intake.profile.occupation)
+
+    def test_blind_review(self):
+        q="旅费我爹妈全包了"
+        self.s.interpreter.side_effect=[decision(("funding","父母出资",q)),json.dumps({"funding":"父母出资"})]
+        self.s.reply(q)
+        self.assertEqual(self.s.intake.profile.funding,"父母出资")
+        self.assertNotIn("父母出资",self.s.interpreter.call_args.args[1])
+
+    def test_review_failure_atomic(self):
+        q="七天，主要靠家里"
+        for raw in [TimeoutError(), "{}", json.dumps({"funding":"自费"})]:
+            self.s.interpreter.side_effect=[decision(("days",7,"七天"),("funding","父母出资","靠家里")),raw]
+            self.assertIn("费用",self.s.reply(q))
+            self.assertIsNone(self.s.intake.profile.funding)
+            self.assertIsNone(self.s.trip.stay_days)
+
+    def test_scope_isolation(self):
+        for response,expected in [('{"relation":"separate"}',20000),('{"relation":"linked"}',None),(TimeoutError(),None)]:
+            s=VisaService()
+            raw=decision(("destination","德国","德国","conditional"),("budget_cny",20000,"预算增加到两万","conditional"))
+            s.interpreter=Mock(side_effect=[raw,response])
+            s.reply("可能去德国，预算增加到两万")
+            self.assertEqual(s.trip.budget_cny,expected)
+            self.assertEqual(s.trip.destinations,())
+            self.assertIsNotNone(s.pending_update)

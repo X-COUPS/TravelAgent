@@ -3,7 +3,10 @@ import argparse
 import io
 import json
 import re
-from .rag_worker import worker
+from datetime import date
+from queue import Empty
+from .visa_report import VisaReport, SCOPES
+from .rag_worker import worker, IndexUnavailable
 from . import france_reference, visa_clauses
 from . import snapshot_topics as history, visa_composer as composer
 from .validation.renderer import render
@@ -15,7 +18,7 @@ from langchain_core.tools import tool
 from .visa_trace import measured, record, turn as trace_turn, usage
 from .graph import build_graph
 from .applicant import ApplicantProfile
-from .schengen_rag import COUNTRIES, ROOT, TERMS
+from .schengen_rag import COUNTRIES, ROOT, TERMS, catalog_countries
 from .validation.workflow import validate
 from .validation.review_status import live_keys, diagnostics
 
@@ -72,7 +75,7 @@ def refresh(doc_id, doc):
     return text
 
 
-def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=False, clauses=False):
+def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=False, clauses=False, prefer_checklist=False):
     if clauses and (not ask or fetch or snapshot):
         raise ValueError("条款复核需要独立的本地证据和复核模型")
     catalog = json.loads((ROOT/"approved.json").read_text(encoding="utf8"))
@@ -87,7 +90,32 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
         if code not in catalog or code not in COUNTRIES:
             return {}
         # Pinned clauses consume the complete checklist, never ranked snippets.
-        if clauses and search is local and code=="FR":
+        # In a scoped consultation the approved full document outranks snippets.
+        # Keep general questions, unsupported subjects and freshness on the normal path.
+        focus=question.partition("不补全未知条件：")[2]
+        # An offline index cannot verify current charges or appointment slots.
+        # Return approved navigation only; never turn a directory entry into evidence.
+        requested=set(focus.removesuffix("（最新）").split("、"))
+        if (prefer_checklist and search is local and not fetch and
+                requested <= {"签证费","费用","办理时间","预约"}):
+            metadata=catalog[code]
+            url,scope=metadata["url"],metadata["scope"]
+            if code=="FR" and "fr_china" in france_reference.SOURCES:
+                url,scope=france_reference.SOURCES["fr_china"][3:5]
+            doc=dict(url=url,scope=scope,country=code,date=None,text="",navigation_only=True)
+            record(worker="directory",hits=[],sources={"N1":code},refresh_failures=[])
+            return dict(documents={"N1":doc},errors={})
+        if prefer_checklist and not fetch and focus=="办理流程" and code!="FR":
+            meta=catalog[code]
+            doc=dict(url=meta["url"],scope=meta["scope"],country=code,date=None,text="",navigation_only=True)
+            record(worker="directory",hits=[],sources={"N1":code},refresh_failures=[])
+            return dict(documents={"N1":doc},errors={})
+        eligible={"办理流程","申请材料","递交材料","银行流水","资金","财力证明","机票","住宿"}
+        if code in ("NL","NO"):
+            eligible.update(("保险","照片","护照规格","护照要求"))
+        direct_allowed=search is local and not fetch and (
+            clauses or (prefer_checklist and focus in eligible))
+        if direct_allowed and code=="FR":
             docs,mapping = {},{}
             rejected = measured("retrieval",france_reference.attach,question,docs,mapping)
             if not rejected and visa_clauses.select(code,docs,question,{}):
@@ -96,7 +124,7 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
                 return dict(documents=docs,errors={})
         direct = None
         key = code+"-tourism"
-        if clauses and search is local and code in ("NL","NO") and key in catalog:
+        if direct_allowed and code in ("NL","NO") and key in catalog:
             doc = catalog[key]
             full = measured("retrieval",history.checklist,doc)
             if full:
@@ -104,7 +132,14 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
                 if visa_clauses.select(code,{"L1":probe},question,{}):
                     direct = full
                     record(worker="checklist")
-        hits = [] if direct else measured("retrieval", search, code, question)
+        errors = {}
+        try:
+            hits = [] if direct else measured("retrieval", search, code, question)
+        except (OSError, EOFError, Empty, IndexUnavailable) as exc:
+            # An unavailable index must not disable independently pinned documents.
+            errors["index"]=type(exc).__name__
+            record(worker="unavailable")
+            hits=[]
         record(hits=[h["doc_id"] for h in hits if h["doc_id"] in catalog])
         # Always include the dedicated China tourism checklist, even if another page won both slots.
         ids = ([code,code+"-tourism","EU"] if "预约" in question
@@ -113,7 +148,6 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
             ids.insert(0,"FR-china")
         docs = {}
         mapping = {}
-        errors = {}
         for key in ids:
             doc = catalog.get(key)
             if not doc or doc["country"] not in (code,"EU"):
@@ -132,12 +166,14 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
             mapping[sid] = key
             docs[sid] = dict(url=doc["url"], scope=doc["scope"], country=doc["country"],
                             date=None if text else doc.get("document_date") or doc["retrieved_at"][:10],
+                            retrieved=date.today().isoformat() if text else doc["retrieved_at"][:10],
+                            document_date=None if text else doc.get("document_date"),
                             verified_snapshot=bool(full), text=text or full or selected[0]["text"])
         if code=="FR" and (not fetch or "FR-china" in errors):
             rejected = france_reference.attach(question,docs,mapping)
             record(supplement_rejections=rejected, supplement_scopes=[
                 d["scope"] for d in docs.values() if d.get("verified_snapshot")])
-        record(sources=mapping, refresh_failures=sorted(errors))
+        record(sources=mapping, refresh_failures=sorted(k for k in errors if k!="index"))
         return dict(documents=docs, errors=errors)
 
     def model(messages):
@@ -160,7 +196,13 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
             return AIMessage(content="检索失败，请检查本地索引和 RAG 环境。")
         bundle = json.loads(msg.content)
         docs = bundle["documents"]
+        report=VisaReport(country=code)
+        for sid,doc in docs.items():
+            report.source(sid,doc)
         lines = [COUNTRIES[code]+" · 短期旅游资料参考（按中国大陆递交场景查找）"]
+        if "index" in bundle["errors"]:
+            report.warnings.append("向量检索不可用，本轮只展示其他可核对的来源。")
+            lines.extend(report.warnings)
         live = {k:d for k,d in docs.items() if k.startswith("W")}
         checked = None
         historical = history.select(docs,code,q) if not live and not fetch else {}
@@ -185,6 +227,7 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
             lines.append("没有匹配的历史条款，本轮未调用条款复核模型。")
         verified=visa_clauses.verified_photo(code,candidates,q,profile) if fetch else None
         if verified:
+            report.clause(verified)
             lines.append(f"{verified.rule.claim()} [{verified.sid}]")
             record(published_clauses=[verified.rule.key],verified_span=verified.span)
         elif clauses and matches:
@@ -205,6 +248,8 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
             internal = checked["internal"]
             if internal:
                 kept = internal["result"]["kept"]
+                for item in kept:
+                    report.clause(keys[item["id"]])
                 record(metrics=internal["metrics"],phases=[c["phase"] for c in internal["batch"]["calls"]],
                        kept_refs=[item["source_id"] for item in kept],
                        published_clauses=[keys[item["id"]].rule.key for item in kept])
@@ -251,6 +296,9 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
                 internal = checked.get("internal")
                 if internal:
                     result = internal["result"]
+                    for item in result["kept"]:
+                        report.add(item["name"],item.get("source_ids") or [item["source_id"]],
+                                   procedure=item["id"].startswith("procedures."))
                     record(metrics=internal["metrics"],
                            draft_refs=[sid for section in ("materials","procedures")
                                        for item in draft.get(section,[]) for sid in item.get("source_ids",[]) if sid in chosen],
@@ -278,14 +326,16 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
             if matches and not clauses:
                 if code!="FR":
                     lines.extend(visa_clauses.display(matches))
+                    for match in matches:
+                        report.clause(match)
                 record(published_clauses=[m.rule.key for m in matches])
-            regional = france_reference.guide(docs,q,profile,matches) if code=="FR" else []
+            regional = france_reference.guide(docs,q,profile,matches,report) if code=="FR" else []
             if regional:
                 if fetch:
                     lines.append("法国在华官网读取失败，以下仅供历史参考。")
                 lines.extend(regional)
             elif historical and not snapshot:
-                lines.extend(composer.guide(historical,q,profile,has_details=bool(matches)))
+                lines.extend(composer.guide(historical,q,profile,has_details=bool(matches),report=report,covered={(m.sid,m.rule.topic) for m in matches}))
             else:
                 lines.append(composer.navigation(q,docs,code))
                 if docs:
@@ -296,7 +346,8 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
                 if marker in doc["text"]:
                     lines.append(f"请先确认是否通过外部服务商递交。官网关于该渠道的原文 [{sid}]：{marker}")
                     break
-        if bundle["errors"]:
+        if set(bundle["errors"])-{"index"}:
+            report.warnings.append("部分资料读取或复核失败，请核对官方来源。")
             lines.append("部分资料读取或复核失败，请打开对应官网核对。")
         if docs:
             lines.append("\n资料来源")
@@ -327,15 +378,18 @@ def build_agent(*, search=local, fetch=None, ask=None, audit=None, snapshot=Fals
                 excerpt=max(sentences,key=relevance)
                 if re.search(pattern,excerpt,re.I) and len(excerpt)<=600:
                     lines.append(f"[{k}] 原文片段（请结合前后文） {excerpt}")
-            label = "当次网页" if k.startswith("W") else "历史快照 "+d["date"]
-            scope = {"mainland_china":"法国在华递交指引","china_harmonized":"中国递交统一附件摘录",
-                     "china":"中国递交","china_tourism":"中国旅游申请清单",
-                     "tourism_background":"旅游门户背景","general":"申根通用"}.get(d["scope"],"国家背景")
+            label = ("官网入口，本轮未读取" if d.get("navigation_only") else
+                     "当次网页" if k.startswith("W") else "历史快照 "+d["date"])
+            scope = SCOPES.get(d["scope"],"国家背景")
             lines.append(f"[{k}] {scope} · {label} {d['url']}")
         record(outcome="verified_source" if verified else "validated" if checked and checked.get("internal") else "navigation")
+        if profile and report.materials and re.search("申请材料|递交材料",q.partition("不补全未知条件：")[2]):
+            report.check_coverage(profile)
+            if report.gaps:
+                lines.append("待核对类别（未在清单中单列，不代表必交）："+"、".join(report.gaps))
         if audit:
             audit(dict(country=code,errors=bundle["errors"],validation=checked))
-        return AIMessage(content="\n".join(lines))
+        return AIMessage(content="\n".join(lines),additional_kwargs={"visa_report":report.model_dump(mode="json")})
     return build_graph(model,None,tools=[sources])
 
 
@@ -392,12 +446,15 @@ class Consultation:
                 return changes+"。请回复“确认”，或直接更正。"
 
         if self.profile.model_dump()==previous and not self.profile.clarify() and not any(
-            word in text for word in ("材料","签证","保险","住宿","照片","预约","费用","护照","机票","银行流水","资金","办理时间","重新查询")
+            word in text for word in ("材料","签证","保险","住宿","照片","预约","费用","护照","机票","银行流水","资金","办理时间","流程","重新查询")
         ):
             return "没有识别到新的条件，请说明要更正的项目，或输入 /profile 查看、重新查询 获取资料。"
         return self.answer()
 
     def answer(self):
+        if self.profile.destination and self.profile.destination not in catalog_countries():
+            record(outcome="unsupported_country")
+            return f"当前尚未收录{COUNTRIES[self.profile.destination]}签证正文。无需继续补充个人信息，请向递交地领事机构核对，或在签证页导入官方个人清单。"
         prompt = self.profile.clarify()
         if prompt:
             record(outcome="clarify")

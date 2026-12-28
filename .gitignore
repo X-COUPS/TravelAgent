@@ -95,3 +95,5 @@ huggingface/
 /WEB_MVP.md
 /rag_lab/schengen/*.json
 !/rag_lab/schengen/approved.json
+
+/agent_bench/runs/

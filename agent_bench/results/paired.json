@@ -1,0 +1,1979 @@
+{
+  "summary": {
+    "retrieval": {
+      "dense": {
+        "recall5": 0.9375,
+        "rr5": 0.7469,
+        "hit2": 0.8125,
+        "ms": 14.3187
+      },
+      "hybrid": {
+        "recall5": 0.9167,
+        "rr5": 0.7937,
+        "hit2": 0.875,
+        "ms": 14.1419
+      }
+    },
+    "answers": {
+      "plain": {
+        "n": 16,
+        "calls": 16,
+        "tokens": 2122,
+        "p50_ms": 564.16,
+        "p95_ms": 1022.27,
+        "answered": 7,
+        "correct": 7,
+        "wrong": 0,
+        "accuracy": 0.4375,
+        "coverage": 0.4375,
+        "wrong_answer_rate": 0.0,
+        "grounded_precision": null,
+        "errors": 0
+      },
+      "dense": {
+        "n": 16,
+        "calls": 16,
+        "tokens": 10314,
+        "p50_ms": 523.78,
+        "p95_ms": 688.33,
+        "answered": 13,
+        "correct": 13,
+        "wrong": 0,
+        "accuracy": 0.8125,
+        "coverage": 0.8125,
+        "wrong_answer_rate": 0.0,
+        "grounded_precision": 1.0,
+        "errors": 0
+      },
+      "hybrid": {
+        "n": 16,
+        "calls": 16,
+        "tokens": 10280,
+        "p50_ms": 622.7,
+        "p95_ms": 1119.48,
+        "answered": 14,
+        "correct": 14,
+        "wrong": 0,
+        "accuracy": 0.875,
+        "coverage": 0.875,
+        "wrong_answer_rate": 0.0,
+        "grounded_precision": 1.0,
+        "errors": 0
+      },
+      "validated": {
+        "n": 16,
+        "calls": 39,
+        "tokens": 21764,
+        "p50_ms": 2232.71,
+        "p95_ms": 3865.25,
+        "answered": 9,
+        "correct": 9,
+        "wrong": 0,
+        "accuracy": 0.5625,
+        "coverage": 0.5625,
+        "wrong_answer_rate": 0.0,
+        "grounded_precision": 1.0,
+        "errors": 0
+      }
+    }
+  },
+  "details": {
+    "index": "c2561b902b1a332b1ddbfbca4f42e672136be689b0f79d2681e079f486e4976f",
+    "model": "intfloat/multilingual-e5-small",
+    "answers": [
+      {
+        "id": "R01",
+        "arm": "plain",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": null,
+        "error": null,
+        "ms": 805.22,
+        "calls": 1,
+        "tokens": 127
+      },
+      {
+        "id": "R02",
+        "arm": "plain",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": null,
+        "error": null,
+        "ms": 903.18,
+        "calls": 1,
+        "tokens": 129
+      },
+      {
+        "id": "R03",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 808.57,
+        "calls": 1,
+        "tokens": 141
+      },
+      {
+        "id": "R04",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 601.9,
+        "calls": 1,
+        "tokens": 130
+      },
+      {
+        "id": "R05",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 516.4,
+        "calls": 1,
+        "tokens": 137
+      },
+      {
+        "id": "R06",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 510.18,
+        "calls": 1,
+        "tokens": 134
+      },
+      {
+        "id": "R07",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 490.92,
+        "calls": 1,
+        "tokens": 131
+      },
+      {
+        "id": "R08",
+        "arm": "plain",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": null,
+        "error": null,
+        "ms": 875.17,
+        "calls": 1,
+        "tokens": 132
+      },
+      {
+        "id": "R09",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 816.46,
+        "calls": 1,
+        "tokens": 135
+      },
+      {
+        "id": "R10",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 459.38,
+        "calls": 1,
+        "tokens": 134
+      },
+      {
+        "id": "R11",
+        "arm": "plain",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": null,
+        "error": null,
+        "ms": 507.22,
+        "calls": 1,
+        "tokens": 136
+      },
+      {
+        "id": "R12",
+        "arm": "plain",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": null,
+        "error": null,
+        "ms": 517.5,
+        "calls": 1,
+        "tokens": 128
+      },
+      {
+        "id": "R13",
+        "arm": "plain",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": null,
+        "error": null,
+        "ms": 1022.27,
+        "calls": 1,
+        "tokens": 138
+      },
+      {
+        "id": "R14",
+        "arm": "plain",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": null,
+        "error": null,
+        "ms": 569.48,
+        "calls": 1,
+        "tokens": 136
+      },
+      {
+        "id": "R15",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 506.64,
+        "calls": 1,
+        "tokens": 127
+      },
+      {
+        "id": "R16",
+        "arm": "plain",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": null,
+        "error": null,
+        "ms": 564.16,
+        "calls": 1,
+        "tokens": 127
+      },
+      {
+        "id": "R01",
+        "arm": "dense",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 566.35,
+        "calls": 1,
+        "tokens": 454
+      },
+      {
+        "id": "R01",
+        "arm": "hybrid",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 486.71,
+        "calls": 1,
+        "tokens": 454
+      },
+      {
+        "id": "R01",
+        "arm": "validated",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 486.71999999999997,
+        "calls": 1,
+        "tokens": 454,
+        "review": "abstained",
+        "extra_calls": 0
+      },
+      {
+        "id": "R02",
+        "arm": "dense",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 688.33,
+        "calls": 1,
+        "tokens": 743
+      },
+      {
+        "id": "R02",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 622.7,
+        "calls": 1,
+        "tokens": 743
+      },
+      {
+        "id": "R02",
+        "arm": "validated",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 2282.5299999999997,
+        "calls": 3,
+        "tokens": 1823,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R03",
+        "arm": "dense",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 523.78,
+        "calls": 1,
+        "tokens": 540
+      },
+      {
+        "id": "R03",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 813.13,
+        "calls": 1,
+        "tokens": 540
+      },
+      {
+        "id": "R03",
+        "arm": "validated",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 1727.29,
+        "calls": 2,
+        "tokens": 959,
+        "review": "pending",
+        "extra_calls": 1
+      },
+      {
+        "id": "R04",
+        "arm": "dense",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 533.6,
+        "calls": 1,
+        "tokens": 709
+      },
+      {
+        "id": "R04",
+        "arm": "hybrid",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 487.65,
+        "calls": 1,
+        "tokens": 709
+      },
+      {
+        "id": "R04",
+        "arm": "validated",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 2346.54,
+        "calls": 3,
+        "tokens": 1815,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R05",
+        "arm": "dense",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 649.26,
+        "calls": 1,
+        "tokens": 471
+      },
+      {
+        "id": "R05",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 482.36,
+        "calls": 1,
+        "tokens": 471
+      },
+      {
+        "id": "R05",
+        "arm": "validated",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 2232.71,
+        "calls": 3,
+        "tokens": 1241,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R06",
+        "arm": "dense",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 680.13,
+        "calls": 1,
+        "tokens": 830
+      },
+      {
+        "id": "R06",
+        "arm": "hybrid",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 606.23,
+        "calls": 1,
+        "tokens": 747
+      },
+      {
+        "id": "R06",
+        "arm": "validated",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 1426.29,
+        "calls": 2,
+        "tokens": 1238,
+        "review": "pending",
+        "extra_calls": 1
+      },
+      {
+        "id": "R07",
+        "arm": "dense",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 511.52,
+        "calls": 1,
+        "tokens": 507
+      },
+      {
+        "id": "R07",
+        "arm": "hybrid",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 760.77,
+        "calls": 1,
+        "tokens": 507
+      },
+      {
+        "id": "R07",
+        "arm": "validated",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 760.77,
+        "calls": 1,
+        "tokens": 507,
+        "review": "abstained",
+        "extra_calls": 0
+      },
+      {
+        "id": "R08",
+        "arm": "dense",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 417.24,
+        "calls": 1,
+        "tokens": 757
+      },
+      {
+        "id": "R08",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 597.38,
+        "calls": 1,
+        "tokens": 757
+      },
+      {
+        "id": "R08",
+        "arm": "validated",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 3067.81,
+        "calls": 3,
+        "tokens": 1864,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R09",
+        "arm": "dense",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 503.35,
+        "calls": 1,
+        "tokens": 509
+      },
+      {
+        "id": "R09",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 707.52,
+        "calls": 1,
+        "tokens": 536
+      },
+      {
+        "id": "R09",
+        "arm": "validated",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 1418.6999999999998,
+        "calls": 2,
+        "tokens": 974,
+        "review": "reference",
+        "extra_calls": 1
+      },
+      {
+        "id": "R10",
+        "arm": "dense",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 446.26,
+        "calls": 1,
+        "tokens": 842
+      },
+      {
+        "id": "R10",
+        "arm": "hybrid",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 884.49,
+        "calls": 1,
+        "tokens": 842
+      },
+      {
+        "id": "R10",
+        "arm": "validated",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 3447.0299999999997,
+        "calls": 3,
+        "tokens": 1955,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R11",
+        "arm": "dense",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 514.43,
+        "calls": 1,
+        "tokens": 535
+      },
+      {
+        "id": "R11",
+        "arm": "hybrid",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 813.93,
+        "calls": 1,
+        "tokens": 535
+      },
+      {
+        "id": "R11",
+        "arm": "validated",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 1477.48,
+        "calls": 2,
+        "tokens": 962,
+        "review": "pending",
+        "extra_calls": 1
+      },
+      {
+        "id": "R12",
+        "arm": "dense",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 675.22,
+        "calls": 1,
+        "tokens": 877
+      },
+      {
+        "id": "R12",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 1119.48,
+        "calls": 1,
+        "tokens": 877
+      },
+      {
+        "id": "R12",
+        "arm": "validated",
+        "choice": "X",
+        "answered": false,
+        "correct": false,
+        "grounded": false,
+        "error": null,
+        "ms": 1911.13,
+        "calls": 2,
+        "tokens": 1524,
+        "review": "reference",
+        "extra_calls": 1
+      },
+      {
+        "id": "R13",
+        "arm": "dense",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 614.51,
+        "calls": 1,
+        "tokens": 500
+      },
+      {
+        "id": "R13",
+        "arm": "hybrid",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 530.79,
+        "calls": 1,
+        "tokens": 500
+      },
+      {
+        "id": "R13",
+        "arm": "validated",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 2663.57,
+        "calls": 3,
+        "tokens": 1350,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R14",
+        "arm": "dense",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 429.58,
+        "calls": 1,
+        "tokens": 715
+      },
+      {
+        "id": "R14",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 592.53,
+        "calls": 1,
+        "tokens": 761
+      },
+      {
+        "id": "R14",
+        "arm": "validated",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 2843.9300000000003,
+        "calls": 3,
+        "tokens": 1840,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R15",
+        "arm": "dense",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 498.45,
+        "calls": 1,
+        "tokens": 455
+      },
+      {
+        "id": "R15",
+        "arm": "hybrid",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 637.18,
+        "calls": 1,
+        "tokens": 431
+      },
+      {
+        "id": "R15",
+        "arm": "validated",
+        "choice": "B",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 2807.6499999999996,
+        "calls": 3,
+        "tokens": 1171,
+        "review": "kept",
+        "extra_calls": 2
+      },
+      {
+        "id": "R16",
+        "arm": "dense",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 538.79,
+        "calls": 1,
+        "tokens": 870
+      },
+      {
+        "id": "R16",
+        "arm": "hybrid",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 789.33,
+        "calls": 1,
+        "tokens": 870
+      },
+      {
+        "id": "R16",
+        "arm": "validated",
+        "choice": "A",
+        "answered": true,
+        "correct": true,
+        "grounded": true,
+        "error": null,
+        "ms": 3865.25,
+        "calls": 3,
+        "tokens": 2087,
+        "review": "kept",
+        "extra_calls": 2
+      }
+    ],
+    "retrieval": [
+      {
+        "id": "R01",
+        "mode": "dense",
+        "recall5": 0.0,
+        "rr5": 0,
+        "hit2": false,
+        "ranks": [],
+        "relevant": 1,
+        "ms": 14.7,
+        "chunks": [
+          [
+            "NL-tourism",
+            2363
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL-tourism",
+            2910
+          ],
+          [
+            "NL-tourism",
+            4223
+          ],
+          [
+            "NL",
+            1369
+          ]
+        ]
+      },
+      {
+        "id": "R01",
+        "mode": "hybrid",
+        "recall5": 0.0,
+        "rr5": 0,
+        "hit2": false,
+        "ranks": [],
+        "relevant": 1,
+        "ms": 14.28,
+        "chunks": [
+          [
+            "NL-tourism",
+            2363
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL-tourism",
+            2910
+          ],
+          [
+            "NL-tourism",
+            4223
+          ],
+          [
+            "NL",
+            1369
+          ]
+        ]
+      },
+      {
+        "id": "R02",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 12.57,
+        "chunks": [
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            0
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            3917
+          ]
+        ]
+      },
+      {
+        "id": "R02",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 12.43,
+        "chunks": [
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            0
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            3917
+          ]
+        ]
+      },
+      {
+        "id": "R03",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 19.59,
+        "chunks": [
+          [
+            "NL-tourism",
+            1596
+          ],
+          [
+            "NL-tourism",
+            786
+          ],
+          [
+            "NL-tourism",
+            2910
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL-tourism",
+            2363
+          ]
+        ]
+      },
+      {
+        "id": "R03",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 19.46,
+        "chunks": [
+          [
+            "NL-tourism",
+            1596
+          ],
+          [
+            "NL-tourism",
+            786
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL",
+            6473
+          ],
+          [
+            "NL-tourism",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "R04",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 15.83,
+        "chunks": [
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            0
+          ],
+          [
+            "NO-tourism",
+            3917
+          ]
+        ]
+      },
+      {
+        "id": "R04",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 15.66,
+        "chunks": [
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            0
+          ],
+          [
+            "NO-tourism",
+            3917
+          ]
+        ]
+      },
+      {
+        "id": "R05",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 13.16,
+        "chunks": [
+          [
+            "NL-tourism",
+            2363
+          ],
+          [
+            "NL-tourism",
+            2910
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL-tourism",
+            3659
+          ],
+          [
+            "NL",
+            4882
+          ]
+        ]
+      },
+      {
+        "id": "R05",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 12.52,
+        "chunks": [
+          [
+            "NL-tourism",
+            2363
+          ],
+          [
+            "NL-tourism",
+            2910
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL-tourism",
+            3659
+          ],
+          [
+            "NL",
+            4882
+          ]
+        ]
+      },
+      {
+        "id": "R06",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1,
+          2
+        ],
+        "relevant": 2,
+        "ms": 15.02,
+        "chunks": [
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            1558
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            4709
+          ]
+        ]
+      },
+      {
+        "id": "R06",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1,
+          4
+        ],
+        "relevant": 2,
+        "ms": 14.75,
+        "chunks": [
+          [
+            "NO-tourism",
+            1558
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            3108
+          ],
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            805
+          ]
+        ]
+      },
+      {
+        "id": "R07",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 0.2,
+        "hit2": false,
+        "ranks": [
+          5
+        ],
+        "relevant": 1,
+        "ms": 14.86,
+        "chunks": [
+          [
+            "NL",
+            2643
+          ],
+          [
+            "NL-tourism",
+            2910
+          ],
+          [
+            "NL",
+            9479
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL-tourism",
+            5007
+          ]
+        ]
+      },
+      {
+        "id": "R07",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 0.2,
+        "hit2": false,
+        "ranks": [
+          5
+        ],
+        "relevant": 1,
+        "ms": 14.72,
+        "chunks": [
+          [
+            "NL",
+            2643
+          ],
+          [
+            "NL-tourism",
+            2910
+          ],
+          [
+            "NL",
+            9479
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL-tourism",
+            5007
+          ]
+        ]
+      },
+      {
+        "id": "R08",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 0.5,
+        "hit2": true,
+        "ranks": [
+          2
+        ],
+        "relevant": 1,
+        "ms": 13.73,
+        "chunks": [
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            2350
+          ]
+        ]
+      },
+      {
+        "id": "R08",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 0.5,
+        "hit2": true,
+        "ranks": [
+          2
+        ],
+        "relevant": 1,
+        "ms": 13.66,
+        "chunks": [
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            2350
+          ]
+        ]
+      },
+      {
+        "id": "R09",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 0.25,
+        "hit2": false,
+        "ranks": [
+          4
+        ],
+        "relevant": 1,
+        "ms": 15.26,
+        "chunks": [
+          [
+            "NL",
+            4882
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL",
+            2643
+          ],
+          [
+            "NL-tourism",
+            786
+          ],
+          [
+            "NL-tourism",
+            1596
+          ]
+        ]
+      },
+      {
+        "id": "R09",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 0.5,
+        "hit2": true,
+        "ranks": [
+          2
+        ],
+        "relevant": 1,
+        "ms": 14.96,
+        "chunks": [
+          [
+            "NL",
+            4882
+          ],
+          [
+            "NL-tourism",
+            786
+          ],
+          [
+            "NL",
+            5675
+          ],
+          [
+            "NL",
+            7223
+          ],
+          [
+            "NL",
+            7942
+          ]
+        ]
+      },
+      {
+        "id": "R10",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 13.29,
+        "chunks": [
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            1558
+          ],
+          [
+            "NO-tourism",
+            4709
+          ]
+        ]
+      },
+      {
+        "id": "R10",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 13.15,
+        "chunks": [
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            1558
+          ],
+          [
+            "NO-tourism",
+            4709
+          ]
+        ]
+      },
+      {
+        "id": "R11",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 0.5,
+        "hit2": true,
+        "ranks": [
+          2
+        ],
+        "relevant": 1,
+        "ms": 11.18,
+        "chunks": [
+          [
+            "NL-tourism",
+            1596
+          ],
+          [
+            "NL-tourism",
+            786
+          ],
+          [
+            "NL",
+            4882
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL",
+            2643
+          ]
+        ]
+      },
+      {
+        "id": "R11",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 0.5,
+        "hit2": true,
+        "ranks": [
+          2
+        ],
+        "relevant": 1,
+        "ms": 11.06,
+        "chunks": [
+          [
+            "NL-tourism",
+            1596
+          ],
+          [
+            "NL-tourism",
+            786
+          ],
+          [
+            "NL-tourism",
+            6508
+          ],
+          [
+            "NL",
+            4882
+          ],
+          [
+            "NL",
+            3375
+          ]
+        ]
+      },
+      {
+        "id": "R12",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1,
+          3,
+          4
+        ],
+        "relevant": 3,
+        "ms": 11.59,
+        "chunks": [
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            1558
+          ],
+          [
+            "NO-tourism",
+            4709
+          ]
+        ]
+      },
+      {
+        "id": "R12",
+        "mode": "hybrid",
+        "recall5": 0.6666666666666666,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1,
+          3
+        ],
+        "relevant": 3,
+        "ms": 11.88,
+        "chunks": [
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            1558
+          ],
+          [
+            "NO-tourism",
+            3108
+          ],
+          [
+            "NO-tourism",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "R13",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 12.41,
+        "chunks": [
+          [
+            "NL-tourism",
+            5007
+          ],
+          [
+            "NL",
+            2643
+          ],
+          [
+            "NL-tourism",
+            5698
+          ],
+          [
+            "NL",
+            6473
+          ],
+          [
+            "NL",
+            9479
+          ]
+        ]
+      },
+      {
+        "id": "R13",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 12.28,
+        "chunks": [
+          [
+            "NL-tourism",
+            5007
+          ],
+          [
+            "NL",
+            2643
+          ],
+          [
+            "NL-tourism",
+            5698
+          ],
+          [
+            "NL",
+            5675
+          ],
+          [
+            "NL",
+            6473
+          ]
+        ]
+      },
+      {
+        "id": "R14",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 0.5,
+        "hit2": true,
+        "ranks": [
+          2
+        ],
+        "relevant": 1,
+        "ms": 14.99,
+        "chunks": [
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            3108
+          ],
+          [
+            "NO-tourism",
+            4709
+          ]
+        ]
+      },
+      {
+        "id": "R14",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 14.85,
+        "chunks": [
+          [
+            "NO-tourism",
+            5509
+          ],
+          [
+            "NO-tourism",
+            3917
+          ],
+          [
+            "NO-tourism",
+            3108
+          ],
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO",
+            17503
+          ]
+        ]
+      },
+      {
+        "id": "R15",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1,
+          5
+        ],
+        "relevant": 2,
+        "ms": 16.26,
+        "chunks": [
+          [
+            "NL-tourism",
+            2363
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL",
+            2643
+          ],
+          [
+            "NL",
+            4882
+          ],
+          [
+            "NL-tourism",
+            3659
+          ]
+        ]
+      },
+      {
+        "id": "R15",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1,
+          2
+        ],
+        "relevant": 2,
+        "ms": 16.19,
+        "chunks": [
+          [
+            "NL-tourism",
+            2363
+          ],
+          [
+            "NL-tourism",
+            3659
+          ],
+          [
+            "NL",
+            3375
+          ],
+          [
+            "NL",
+            2643
+          ],
+          [
+            "NL",
+            4882
+          ]
+        ]
+      },
+      {
+        "id": "R16",
+        "mode": "dense",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 14.66,
+        "chunks": [
+          [
+            "NO-tourism",
+            0
+          ],
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            3917
+          ]
+        ]
+      },
+      {
+        "id": "R16",
+        "mode": "hybrid",
+        "recall5": 1.0,
+        "rr5": 1.0,
+        "hit2": true,
+        "ranks": [
+          1
+        ],
+        "relevant": 1,
+        "ms": 14.42,
+        "chunks": [
+          [
+            "NO-tourism",
+            0
+          ],
+          [
+            "NO-tourism",
+            2350
+          ],
+          [
+            "NO-tourism",
+            805
+          ],
+          [
+            "NO-tourism",
+            4709
+          ],
+          [
+            "NO-tourism",
+            3917
+          ]
+        ]
+      }
+    ]
+  }
+}

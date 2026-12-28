@@ -72,8 +72,31 @@ def complete_quote(text, quote):
     return span
 
 
+def context_span(text, quote, min_length=30):
+    """Extend a unique literal fragment for independent review, never for auto-approval."""
+    span = complete_quote(text,quote)
+    if span or len(text)<=300 or len(quote.strip())<min_length:
+        return span
+    # As in locate_quote only existing runs of whitespace may differ.
+    pattern = r"\s+".join(map(re.escape,quote.split()))
+    matches = re.finditer("(?=("+pattern+"))",text)
+    first = next(matches,None)
+    if first is None or next(matches,None) is not None:
+        return None
+    start,end = first.span(1)
+    stops = [m.end() for m in re.finditer(r"[.!?](?=\s|$)|[。！？]",text)]
+    left = max((i for i in stops if i<=start),default=0)
+    right = next((i for i in stops if i>=end),None)
+    if right is None or right-left>1200:
+        return None
+    candidate=text[left:right].strip()
+    if text.count(candidate)!=1:
+        return None
+    return complete_quote(text,candidate)
+
+
 def check_context(key, record, text, ask, calls, budget):
-    span = complete_quote(text, record.quote)
+    span = context_span(text, record.quote)
     if not span:
         return "incomplete_sentence"
     if ask is None or (budget is not None and len(calls) >= budget):
@@ -161,7 +184,7 @@ def _batch_context(data,rows,ask,calls,budget,size):
                 or check_review(data,d.section,d.index,record)):
             continue
         text = data.evidence[record.source_id]
-        span = complete_quote(text,record.quote)
+        span = context_span(text,record.quote)
         if span and len(text)>300:
             groups.setdefault(record.source_id,[]).append(dict(
                 id=key,claim=record.claim,source_id=record.source_id,quote=text[slice(*span)]))

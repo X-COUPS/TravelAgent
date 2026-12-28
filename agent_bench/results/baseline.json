@@ -1,0 +1,809 @@
+{
+  "summary": {
+    "transitions": {
+      "n": 24,
+      "calls": 0,
+      "tokens": 0,
+      "p50_ms": 0.51,
+      "p95_ms": 0.81,
+      "passed": 14,
+      "exact": 0.5833,
+      "tp": 12,
+      "fp": 0,
+      "fn": 9,
+      "slot_f1": 0.7273,
+      "overwrite_turns": 0,
+      "wrong_writes": 0,
+      "repeat_turns": 0
+    },
+    "flows": {
+      "turns": {
+        "n": 27,
+        "calls": 0,
+        "tokens": 0,
+        "p50_ms": 6.07,
+        "p95_ms": 19.4
+      },
+      "n": 12,
+      "passed": 11,
+      "success": 0.9167
+    }
+  },
+  "details": {
+    "transitions": [
+      {
+        "id": "S001",
+        "ok": true,
+        "ms": 0.81,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S008",
+        "ok": true,
+        "ms": 0.56,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S014",
+        "ok": false,
+        "ms": 0.12,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "days"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S021",
+        "ok": true,
+        "ms": 0.32,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S027",
+        "ok": false,
+        "ms": 0.55,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "budget_cny"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S032",
+        "ok": false,
+        "ms": 0.54,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "flight_budget_cny"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S040",
+        "ok": false,
+        "ms": 0.55,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "flight_budget_cny"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S041",
+        "ok": true,
+        "ms": 0.23,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S043",
+        "ok": true,
+        "ms": 0.43,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S044",
+        "ok": false,
+        "ms": 0.27,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": true,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S047",
+        "ok": false,
+        "ms": 0.37,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": true,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "destination"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S049",
+        "ok": true,
+        "ms": 0.64,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": true,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S050",
+        "ok": true,
+        "ms": 0.61,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": true,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S056",
+        "ok": true,
+        "ms": 0.31,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S058",
+        "ok": true,
+        "ms": 0.76,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S069",
+        "ok": true,
+        "ms": 0.63,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": true,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S091",
+        "ok": false,
+        "ms": 1.09,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "funding"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S092",
+        "ok": false,
+        "ms": 0.64,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "funding"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S094",
+        "ok": false,
+        "ms": 0.52,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "occupation"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S096",
+        "ok": true,
+        "ms": 0.5,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S098",
+        "ok": true,
+        "ms": 0.51,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S099",
+        "ok": false,
+        "ms": 0.46,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "wrong": [],
+        "missing": [
+          "travelers"
+        ],
+        "overwritten": []
+      },
+      {
+        "id": "S104",
+        "ok": true,
+        "ms": 0.5,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      },
+      {
+        "id": "S110",
+        "ok": true,
+        "ms": 0.12,
+        "calls": 0,
+        "tokens": 0,
+        "sync": true,
+        "pending": false,
+        "repeat": [],
+        "extraction": "local",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missing": [],
+        "overwritten": []
+      }
+    ],
+    "flows": [
+      {
+        "id": "student",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 0.62,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 1.69,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 1.73,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 16.28,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "employee",
+        "ok": false,
+        "turns": [
+          {
+            "ms": 0.92,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.7,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": [
+              "materials"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "change",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 16.06,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 8.76,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "stay",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 19.4,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.68,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "transit",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 20.05,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.35,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": true,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "budget",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 16.2,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.44,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "reset",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 17.61,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.16,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "procedure",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 16.82,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 7.85,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "fee",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 17.67,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 6.07,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "switch",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 16.98,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.63,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "refusal",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 16.4,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.02,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      },
+      {
+        "id": "decline",
+        "ok": true,
+        "turns": [
+          {
+            "ms": 17.16,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.31,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": true,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          },
+          {
+            "ms": 0.1,
+            "calls": 0,
+            "tokens": 0,
+            "sync": true,
+            "pending": false,
+            "repeat": [],
+            "extraction": "local",
+            "failed": []
+          }
+        ]
+      }
+    ],
+    "intents": []
+  }
+}
