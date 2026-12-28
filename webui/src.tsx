@@ -648,6 +648,7 @@ function App() {
     [page, P] = state(0);
   const [q, Q] = state(""),
     [busy, B] = state(false),
+    [understand, setUnderstand] = state(false),
     [progress, H] = state<string[]>([]),
     [err, Err] = state(""),
     [debug, J] = state(false),
@@ -681,6 +682,7 @@ function App() {
     U(false);
     H([]);
     last.current = null;
+    setUnderstand(false);
     try {
       const selected = await api(id ? "/" + id : "", id ? "GET" : "POST");
       sessionStorage.activeChat = selected.id;
@@ -740,7 +742,7 @@ function App() {
     S(false);
     if (window.innerWidth < 1100) V(false);
   }
-  async function send(text: string, retry = false, assist = false) {
+  async function send(text: string, retry = false, assist = understand && !!c?.assist) {
     if (!text.trim() || busy || !c) return;
     last.current = { text, retry };
     B(true);
@@ -776,6 +778,7 @@ function App() {
             D(d.done);
             done = true;
             last.current = null;
+    setUnderstand(false);
           }
         }
       }
@@ -839,17 +842,15 @@ function App() {
           )}
           {c?.assist && (
             <button
-              disabled={busy || !q.trim()}
+              disabled={busy}
+              aria-pressed={understand}
               onClick={() => {
-                if (
-                  confirm(
-                    "本次允许向 DeepSeek 发送当前输入以辅助识别预算、航班、路线或签证需求，可能计费。请勿包含个人标识。",
-                  )
-                )
-                  send(q, false, true);
+                if (understand || confirm(
+                  "本会话后续消息可将当前输入、行程和申请字段及追问项发给 DeepSeek 理解，可能计费。请勿输入个人标识。切换会话或刷新后关闭。",
+                )) setUnderstand(!understand);
               }}
             >
-              辅助理解本条需求
+              {understand ? "模型理解已开启 · 关闭" : "开启模型理解"}
             </button>
           )}
         </div>

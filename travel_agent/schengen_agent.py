@@ -395,6 +395,9 @@ class Consultation:
             word in text for word in ("材料","签证","保险","住宿","照片","预约","费用","护照","机票","银行流水","资金","办理时间","重新查询")
         ):
             return "没有识别到新的条件，请说明要更正的项目，或输入 /profile 查看、重新查询 获取资料。"
+        return self.answer()
+
+    def answer(self):
         prompt = self.profile.clarify()
         if prompt:
             record(outcome="clarify")
@@ -405,7 +408,7 @@ class Consultation:
         return "本次按以下条件查询：" + summary + "\n" + result["messages"][-1].content
 
 
-def configured_ask():
+def configured_ask(timeout=60):
     import os
     from dotenv import load_dotenv
     from langchain_openai import ChatOpenAI
@@ -413,7 +416,7 @@ def configured_ask():
     base=os.environ["OPENAI_BASE_URL"]
     if base.rstrip("/") not in ("https://api.deepseek.com","https://api.deepseek.com/v1"):
         raise SystemExit("仅支持当前已配置的 DeepSeek 官方端点")
-    model=ChatOpenAI(model=os.environ["TRAVEL_MODEL"],base_url=base,timeout=60,max_retries=0,
+    model=ChatOpenAI(model=os.environ["TRAVEL_MODEL"],base_url=base,timeout=timeout,max_retries=0,
                      extra_body={"thinking":{"type":"disabled"}},use_responses_api=False)
     def ask(prompt,payload):
         response = model.invoke([("system",prompt),("human",payload)])

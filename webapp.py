@@ -96,7 +96,7 @@ def restore(s):
     a.intake.profile=ApplicantProfile.model_validate(s.get("profile",{}))
     if s.get("pending"):
         a.intake.pending=Suggestions.model_validate(s["pending"])
-    for k in ("pending_date","pending_update","fresh","asked"):
+    for k in ("pending_date","pending_update","fresh","asked","recent","rollback"):
         if k in s: setattr(a,k,s[k])
     for k in ("current","previous"):
         if s.get(k):
@@ -105,7 +105,7 @@ def restore(s):
     return a
 
 def snapshot(a,nationality):
-    s=dict(asked=a.asked,trip=a.trip,profile=a.intake.profile,nationality=nationality,pending=a.intake.pending,
+    s=dict(asked=a.asked,recent=a.recent,rollback=a.rollback,trip=a.trip,profile=a.intake.profile,nationality=nationality,pending=a.intake.pending,
            pending_date=a.pending_date,pending_update=a.pending_update,fresh=a.fresh,
            current=a.routes.current,previous=a.routes.previous)
     from fastapi.encoders import jsonable_encoder
@@ -251,7 +251,7 @@ class Message(BaseModel):
 def extract_only(prompt,payload):
     from travel_agent.schengen_agent import configured_ask
     try:
-        return configured_ask()(prompt,payload)
+        return configured_ask(timeout=15)(prompt,payload)
     except (SystemExit,Exception):
         return "{}"
 
@@ -259,27 +259,29 @@ def extract_only(prompt,payload):
 def execute(s,q,emit,saved=(),resumed=None,assist=False,body=None):
     a=restore(s)
     if assist:
-        a.intake.extractor=extract_only
+        a.interpreter=extract_only
     token=observer.set(emit)
     try:
         with turn() as row:
             command=q
-            if not q.startswith("/") and re.search("规划|安排行程|设计路线",q) and not re.search("签证|材料|护照|递交",q):
+            decision=a.understand(q) if not resumed else False
+            if decision and decision.intent=="route":
+                command="/route "+q
+            elif decision is False and not q.startswith("/") and re.search("规划|安排行程|设计路线",q) and not re.search("签证|材料|护照|递交",q):
                 command="/route "+q
             name={"/flights":"flight_compare","/route":"itinerary","/edit":"itinerary","/undo":"undo","/plan":"plan"}.get(command.split()[0],"consultation")
             lookup = None
-            if assist and not resumed and body and not q.startswith("/") and command==q and not flight_intake.wants_search(q) and not flight_intake.asks_saved(q):
-                from travel_agent.visa_trace import measured
-                resumed=wc.assisted_view(q,body,lambda *args:measured("model.route",extract_only,*args))
+            if decision and decision.intent=="view" and decision.views and body:
+                resumed=wc.render_views(body,decision.views)
             if resumed:
                 name=resumed[0]
                 with stage(name):
                     _,answer,lookup=resumed
-            elif command == q and flight_intake.asks_saved(q):
+            elif command == q and decision is False and flight_intake.asks_saved(q):
                 name = "flight_saved"
                 with stage(name):
                     answer = flight_intake.summarize(saved)
-            elif command == q and flight_intake.wants_search(q):
+            elif command == q and ((decision and decision.intent=="flight") or (decision is False and flight_intake.wants_search(q))):
                 name = "flight_draft"
                 with stage(name):
                     lookup, answer = flight_intake.draft(q, s["trip"])
@@ -288,7 +290,7 @@ def execute(s,q,emit,saved=(),resumed=None,assist=False,body=None):
                         lookup["stops"]=0
             else:
                 with stage(name):
-                    answer=a.reply(command)
+                    answer=a.reply(command,decision=decision)
         new=snapshot(a,s["nationality"] if q!="/reset" else "")
         trace={k:row[k] for k in ("events","model_calls","total_tokens","outcome","hits","sources","review_outcomes","metrics","refresh_failures","published_clauses","matched","excluded","planning_mode","visa_route","extraction","worker") if k in row}
         trace["changed"]=[k for k in s if s[k]!=new[k]]
@@ -348,7 +350,8 @@ async def run(cid:str,data:Message,request:Request,uid=Depends(owner)):
             if await request.is_disconnected() or stop.is_set(): return
             b["before"]=b["state"] if q!="/reset" else None
             b["state"]=state
-            if msg["kind"]=="consultation":
+            if msg["kind"]=="consultation" and (not b["before"] or
+                    b["before"]["profile"]!=state["profile"] or msg["trace"].get("visa_route")):
                 b["checks"]=[]
             if q=="/reset":
                 b["invalidated"]=len(b["messages"])+1

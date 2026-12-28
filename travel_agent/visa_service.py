@@ -12,8 +12,13 @@ CURRENT = re.compile("最新|现在|当前|目前|实时|今天")
 TOPIC = re.compile("材料|清单|流水|财力|资金|保险|住宿|照片|签证费|费用|多少钱|预约|免签|护照有效期|机票|出签|办理时间")
 
 
+KEEP={"还是按照之前的计划吧","还是按原计划吧","按原计划"}
+REVERT={"/revert","撤销修改","撤销上次修改","撤销刚才的修改","恢复上次资料"}
+
+
 class VisaService:
     def __init__(self, *, search=local, fetch=None, ask=None, quotes=None):
+        self.interpreter=None
         self.quotes=quotes
         self.search,self.fetch,self.ask=search,fetch,ask
         from .itinerary import RouteSession
@@ -23,11 +28,54 @@ class VisaService:
         self.trip=TravelContext()
         self.fresh=False
 
+        self.recent=[]
+        self.rollback=None
         self.asked=[]
         self.pending_update=None
         self.pending_date=None
 
-    def reply(self,text):
+    def understand(self,text):
+        from .dialogue import interpret
+        if (text in REVERT or text in KEEP or not self.interpreter or text.startswith("/") or self.pending_date
+                or ((self.pending_update or self.intake.pending) and text in
+                    ("确认","是","对","否","取消","不改了","拒绝","不确认","取消修改","不是"))
+                or re.fullmatch(rules.COUNTRY+r"旅游签证(?:需要哪些材料|材料清单)[？?]?",text)):
+            return False
+        return interpret(self,text,self.interpreter)
+
+    def _remember(self,trial):
+        # Keep values local for one-step undo. Only field names enter model context.
+        profile=self.intake.profile.model_dump(mode="json")
+        trip=self.trip.model_dump(mode="json")
+        delta=[k for old,new in ((profile,trial.intake.profile),(trip,trial.trip))
+               for k,v in new.model_dump(mode="json").items() if old[k]!=v]
+        if delta:
+            self.rollback=dict(profile=profile,trip=trip,asked=self.asked,fresh=self.fresh)
+            self.recent=(self.recent+[delta])[-3:]
+
+    def _revert(self):
+        from .applicant import ApplicantProfile
+        if self.pending_update or self.pending_date or self.intake.pending:
+            self.pending_update=self.pending_date=self.intake.pending=None
+            return "已取消待确认的修改，原资料不变。"
+        if not self.rollback:
+            return "没有可撤销的资料修改。"
+        old=self.rollback
+        profile=ApplicantProfile.model_validate(old["profile"])
+        trip=TravelContext.model_validate(old["trip"])
+        self.intake.profile,self.trip=profile,trip
+        self.asked,self.fresh=old["asked"],old["fresh"]
+        self.rollback=None
+        self.recent=self.recent[:-1]
+        return "已撤销上次资料修改。"+trip.summary()+"\n"+profile.summary()
+
+    def reply(self,text,*,decision=False):
+        if text.strip() in REVERT:
+            return self._revert()
+        if text.strip() in KEEP:
+            if self.pending_update or self.intake.pending or self.pending_date:
+                return self._revert()
+            return "已保留当前行程。"+self.trip.summary()+" 如需撤销上次资料修改，请输入 /revert。"
         if text.strip().partition(" ")[0]=="/flights":
             from .flights import compare
             plan=self.routes.current[0] if self.routes.current else None
@@ -40,6 +88,15 @@ class VisaService:
         if text.strip()=="/plan":
             from .trip_plan import draft
             return draft(self.trip,pending=bool(self.pending_date or self.pending_update or self.intake.pending))
+        from . import dialogue
+        if decision is False:
+            decision=self.understand(text.strip())
+        if decision and decision.intent in ("flight","route","view"):
+            if decision.intent=="route":
+                return self.routes.reply("/route "+text.strip(),self.trip,self.ask)
+            if decision.views==["budget"]:
+                return self.trip.summary()
+            return "请通过 Web 查看对应功能，本轮未修改行程。"
         # Stage both models; never publish only half of a turn.
         trial=copy(self)
         trial.intake=copy(self.intake)
@@ -48,23 +105,47 @@ class VisaService:
         trial.intake.profile=self.intake.profile.model_copy(deep=True)
         try:
             reply_text = text.strip()
-            if not (trial.pending_date or trial.pending_update or trial.intake.pending or reply_text.startswith("/")):
-                reply_text = bind_place_answers(trial.intake.profile, trial.asked, reply_text)
-                reply_text = bind_short_answers(trial.intake.profile, trial.asked, reply_text)
-            response=trial._plan(reply_text)
-        except ValueError:
-            self.intake.pending=None
-            return "行程未更新。请核对日期先后、年龄、天数、人数和预算。"
+            if isinstance(trial.pending_update,dict) and reply_text in ("确认","是","对"):
+                item=trial.pending_update
+                dialogue.commit(trial,item["fields"],item["topics"])
+                trial.pending_update=None
+                response=dialogue.finish(trial,item["intent"],item["current"],item["fields"])
+            elif decision:
+                response=dialogue.apply(trial,decision,reply_text)
+            elif decision is None:
+                self.pending_update=self.intake.pending=None
+                return "模型理解暂不可用，本轮未修改。请重试或使用离线模式。"
+            else:
+                response=trial._offline(reply_text)
+        except (ValueError,TypeError):
+            if decision is False:
+                self.intake.pending=None
+                return "行程未更新。请核对日期先后、年龄、天数、人数和预算。"
+            self.pending_update=self.intake.pending=None
+            return "未能核实本轮修改，原信息不变。请核对日期、天数、人数、预算或申请条件。"
         if text.strip()=="/reset":
             from .itinerary import RouteSession
             self.routes=RouteSession()
-        self.asked=[key for key,question in QUESTIONS.items() if question in response.splitlines()]
+            self.rollback=None
+            self.recent=[]
+        else:
+            self._remember(trial)
+        asked=[key for key,question in QUESTIONS.items() if question in response.splitlines()]
+        if asked or not decision or (decision.intent in ("visa","update") and
+                                     trial.intake.profile!=self.intake.profile):
+            self.asked=asked
         self.trip,self.fresh=trial.trip,trial.fresh
         self.intake.profile=trial.intake.profile
         self.intake.pending=trial.intake.pending
         self.pending_update=trial.pending_update
         self.pending_date=trial.pending_date
         return response
+
+    def _offline(self,reply_text):
+        if not (self.pending_date or self.pending_update or self.intake.pending or reply_text.startswith("/")):
+            reply_text = bind_place_answers(self.intake.profile, self.asked, reply_text)
+            reply_text = bind_short_answers(self.intake.profile, self.asked, reply_text)
+        return self._plan(reply_text)
 
     def _plan(self,text):
         if text in ("/trip","/profile"):
@@ -78,7 +159,7 @@ class VisaService:
             self.intake.pending=None
             if text in ("否","拒绝","取消","不改了","不确认","不是"):
                 return "已取消候选修改，原信息不变。"
-        if text in ("不改了","取消","取消修改","否","拒绝","不确认"):
+        if text in ("不改了","取消","取消修改","否","拒绝","不确认") or (self.pending_update and text=="不是"):
             if self.pending_update or text not in ("否",):
                 self.pending_update=self.pending_date=None
                 return "已取消候选修改，保留原行程。"
@@ -106,6 +187,7 @@ class VisaService:
             self.pending_update=None
             return "已保留原行程，请提供准确停留天数，近似时长尚未写入。"
         cleaned=rules.clean(text)
+        cleaned=re.sub(r"(?<!\d)\d+天[，,\s]*(?:哦|啊)?(?:不对|说错了|更正)[，,\s]*(?=\d+天)","",cleaned)
         if len(set(re.findall(r"(\d+)天",cleaned)))>1 or any(not 1<=int(n)<=90 for n in re.findall(r"(\d+)(?:天|日游)",cleaned)):
             raise ValueError
         if any(not 1<=int(n)<=99 for n in re.findall(r"(\d+)岁",cleaned)):
@@ -239,9 +321,10 @@ def run(args):
     except ValueError as exc:
         raise SystemExit(str(exc)) from None
     service=VisaService(fetch=refresh if args.online else None,ask=ask,quotes=quotes)
+    service.interpreter=configured_ask(timeout=15) if args.paid else None
     print("旅行助手 · /flights help 机票比价 · /route help 每日路线 · /trip 行程 · /plan 查看草案 · /plan 加行程描述可独立试算 · /profile 申请信息 · /reset 清空 · /exit 退出")
     if args.paid:
-        print("已启用付费模型。需要辅助提取时可能发送本轮原话，复核时会发送申请条件与资料。")
+        print("已启用付费模型。理解时可能发送本轮原话、申请和行程字段及追问项，复核时会发送申请条件与资料。")
     print("请勿输入证件号码或账户信息。未标币种的预算按人民币记录。")
     while True:
         try:

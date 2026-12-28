@@ -101,6 +101,10 @@ def assisted_view(text, body, ask):
             raise ValueError
     except Exception:
         return "context_view","未能可靠判断，请直接输入“查看预算”“继续行程”或“继续查机票”。",None
+    return render_views(body,views)
+
+
+def render_views(body,views):
     lookup=None
     lines=[]
     for key in views:
